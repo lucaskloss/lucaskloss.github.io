@@ -1,0 +1,114 @@
+# Translations keyed by the exact English text in resume-en.yaml.
+Geneva, Switzerland:
+  de: Genf, Schweiz
+  fr: Genève, Suisse
+Education:
+  de: Ausbildung
+  fr: Formation
+EPFL:
+  de: EPFL
+  fr: EPFL
+MSc in Applied Physics — Computational Physics & Machine Learning:
+  de: Master of Science in Angewandter Physik – Computational Physics & Machine Learning
+  fr: Master en physique appliquée — physique numérique et apprentissage automatique
+Lausanne, Switzerland:
+  de: Lausanne, Schweiz
+  fr: Lausanne, Suisse
+BSc in Physics:
+  de: Bachelor of Science in Physik
+  fr: Bachelor en physique
+University of Geneva:
+  de: Universität Genf
+  fr: Université de Genève
+Professional Experience:
+  de: Berufserfahrung
+  fr: Expérience professionnelle
+Master’s Thesis — Numerical Simulation & Machine Learning:
+  de: Masterarbeit – Numerische Simulation & Machine Learning
+  fr: Travail de master — simulation numérique et apprentissage automatique
+? Developed a Python framework combining numerical simulation and machine learning to model and calculate the thermal properties of materials.
+: de: Entwicklung eines Python-Frameworks, das numerische Simulation und maschinelles Lernen kombiniert, um thermische Materialeigenschaften zu modellieren und zu berechnen.
+  fr: Développement d’un framework Python combinant la simulation numérique et l’apprentissage automatique pour modéliser et calculer les propriétés thermiques des matériaux.
+? Designed efficient numerical algorithms for large-scale scientific computing using automatic differentiation, vectorization, just-in-time (JIT) compilation, and parallelization.
+: de: Konzeption effizienter numerischer Algorithmen für umfangreiche wissenschaftliche Berechnungen mittels automatischer Differenzierung, Vektorisierung, JIT-Kompilierung und Parallelisierung.
+  fr: Conception d’algorithmes numériques efficaces pour le calcul scientifique à grande échelle, avec différentiation automatique, vectorisation, compilation à la volée (JIT) et parallélisation.
+Contributed to open-source scientific software, particularly Metatensor’s C++ integration layer.:
+  de: Mitarbeit an wissenschaftlicher Open-Source-Software, insbesondere an der C++-Integrationsschicht von Metatensor.
+  fr: Contribution à des logiciels scientifiques libres, notamment à la couche d’intégration C++ de Metatensor.
+Software Engineering Intern — Research & Development:
+  de: Praktikant Softwareentwicklung – Forschung & Entwicklung
+  fr: Stage en développement logiciel — recherche et développement
+? Built a digital twin of industrial equipment in Python, integrating numerical models with real-time sensor and actuator data to simulate machine behavior.
+: de: Entwicklung eines digitalen Zwillings industrieller Anlagen in Python zur Simulation des Maschinenverhaltens durch Integration numerischer Modelle und Echtzeitdaten von Sensoren und Aktoren.
+  fr: Développement en Python d’un jumeau numérique d’équipements industriels, intégrant des modèles numériques et des données de capteurs et d’actionneurs en temps réel pour simuler le comportement 
+    des machines.
+Designed modular simulation components and multithreaded data processing pipelines to meet real-time requirements.:
+  de: Konzeption modularer Simulationskomponenten und multithreadfähiger Datenverarbeitungspipelines zur Einhaltung von Echtzeitanforderungen.
+  fr: Conception de composants de simulation modulaires et de chaînes de traitement de données multithread pour répondre aux contraintes de temps réel.
+? Built monitoring and visualization tools to analyze simulation behavior and operational data. Collaborated with the engineering team using Git, automated testing, and CI/CD.
+: de: Entwicklung von Monitoring- und Visualisierungstools zur Analyse des Simulationsverhaltens und der Betriebsdaten. Zusammenarbeit im Entwicklungsteam mit Git, automatisierten Tests und CI/CD.
+  fr: Développement d’outils de suivi et de visualisation pour analyser le comportement de la simulation et les données d’exploitation. Collaboration avec l’équipe de développement avec Git, des tests
+    automatisés et la CI/CD.
+Technical Skills:
+  de: Technische Kompetenzen
+  fr: Compétences techniques
+Programming & Tools:
+  de: Programmierung & Tools
+  fr: Programmation et outils
+Quantitative Methods:
+  de: Quantitative Methoden
+  fr: Méthodes quantitatives
+Statistical analysis, dynamical systems, numerical methods, time series analysis, data analysis:
+  de: Statistische Analyse, dynamische Systeme, numerische Methoden, Zeitreihenanalyse, Datenanalyse
+  fr: Analyse statistique, systèmes dynamiques, méthodes numériques, analyse de séries temporelles, analyse de données
+Machine Learning:
+  de: Machine Learning
+  fr: Apprentissage automatique
+? Deep learning, regression, classification, clustering, feature engineering, automatic differentiation, natural language processing (NLP), computer vision
+: de: Deep Learning, Regression, Klassifikation, Clustering, Feature Engineering, automatische Differenzierung, Natural Language Processing (NLP), Computer Vision
+  fr: Apprentissage profond, régression, classification, clustering, ingénierie des variables, différentiation automatique, traitement automatique du langage naturel (TALN), vision par ordinateur
+Scientific Computing:
+  de: Wissenschaftliches Rechnen
+  fr: Calcul scientifique
+Numerical simulation, high-performance computing, parallel computing:
+  de: Numerische Simulation, High-Performance Computing, paralleles Rechnen
+  fr: Simulation numérique, calcul haute performance, calcul parallèle
+Languages:
+  de: Sprachkenntnisse
+  fr: Langues
+French, Portuguese:
+  de: Französisch, Portugiesisch
+  fr: Français, portugais
+Native:
+  de: Muttersprache
+  fr: Langues maternelles
+English:
+  de: Englisch
+  fr: Anglais
+German:
+  de: Deutsch
+  fr: Allemand
+Japanese:
+  de: Japanisch
+  fr: Japonais
+Additional Information:
+  de: Weitere Angaben
+  fr: Informations complémentaires
+Residence Status:
+  de: Aufenthaltsstatus
+  fr: Statut de séjour
+Swiss permanent residence permit (Permit C):
+  de: Niederlassungsbewilligung C
+  fr: Permis d’établissement suisse (permis C)
+Python, C/C++, SQL, Bash, JavaScript, Git, Docker, Linux:
+  de: Python, C/C++, SQL, Bash, JavaScript, Git, Docker, Linux
+  fr: Python, C/C++, SQL, Bash, JavaScript, Git, Docker, Linux
+C1:
+  de: C1
+  fr: C1
+B2–C1:
+  de: B2–C1
+  fr: B2–C1
+B1–B2:
+  de: B1–B2
+  fr: B1–B2

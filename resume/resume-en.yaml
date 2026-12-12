@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/v2.8/schema.json
+cv:
+  name: Lucas DE ALMEIDA KLOSS
+  location: Geneva, Switzerland
+  email: lucaskloss64@gmail.com
+  phone: "+41 78 218 85 10"
+  photo: Lucas_De_Almeida_Kloss.jpeg
+  social_networks:
+    - network: GitHub
+      username: lucaskloss
+    - network: LinkedIn
+      username: lucaskloss
+
+  sections:
+    Education:
+      - institution: EPFL
+        area: MSc in Applied Physics — Computational Physics & Machine Learning
+        location: Lausanne, Switzerland
+        start_date: 2024
+        end_date: 2026
+      - institution: University of Geneva
+        area: BSc in Physics
+        location: Geneva, Switzerland
+        start_date: 2020
+        end_date: 2024
+
+    Professional Experience:
+      - company: EPFL
+        position: Master’s Thesis — Numerical Simulation & Machine Learning
+        location: Lausanne, Switzerland
+        start_date: 2026-07
+        end_date: 2026-11
+        highlights:
+          - >-
+            Developed a Python framework combining numerical simulation and machine learning
+            to model and calculate the thermal properties of materials.
+          - >-
+            Designed efficient numerical algorithms for large-scale scientific computing using
+            automatic differentiation, vectorization, just-in-time (JIT) compilation, and parallelization.
+          - Contributed to open-source scientific software, particularly Metatensor’s C++ integration layer.
+      - company: Bühler AG
+        position: Software Engineering Intern — Research & Development
+        location: Lausanne, Switzerland
+        start_date: 2026-01
+        end_date: 2026-06
+        highlights:
+          - >-
+            Built a digital twin of industrial equipment in Python, integrating numerical models
+            with real-time sensor and actuator data to simulate machine behavior.
+          - >-
+            Designed modular simulation components and multithreaded data processing pipelines
+            to meet real-time requirements.
+          - >-
+            Built monitoring and visualization tools to analyze simulation behavior and operational data.
+            Collaborated with the engineering team using Git, automated testing, and CI/CD.
+
+    Technical Skills:
+      - label: Programming & Tools
+        details: Python, C/C++, SQL, Bash, JavaScript, Git, Docker, Linux
+      - label: Quantitative Methods
+        details: Statistical analysis, dynamical systems, numerical methods, time series analysis, data analysis
+      - label: Machine Learning
+        details: >-
+          Deep learning, regression, classification, clustering, feature engineering,
+          automatic differentiation, natural language processing (NLP), computer vision
+      - label: Scientific Computing
+        details: Numerical simulation, high-performance computing, parallel computing
+
+    Languages:
+      - label: French, Portuguese
+        details: Native
+      - label: English
+        details: C1
+      - label: German
+        details: B2–C1
+      - label: Japanese
+        details: B1–B2
+
+    Additional Information:
+      - label: Residence Status
+        details: Swiss permanent residence permit (Permit C)
+
+design:
+  theme: classic
+  page:
+    size: a4
+    top_margin: 15mm
+    bottom_margin: 15mm
+    left_margin: 15mm
+    right_margin: 15mm
+    show_footer: false
+    show_top_note: false
+  colors:
+    name: "#800020"
+    connections: "#800020"
+    section_titles: "#800020"
+    links: "#800020"
+  typography:
+    line_spacing: 0.75em
+  section_titles:
+    space_above: 0.35cm
+    space_below: 0.25cm
+  header:
+    alignment: left
+    photo_position: right
+    photo_width: 3.2cm
+    space_below_name: 0.35cm
+    space_below_connections: 0.35cm
+    connections:
+      phone_number_format: international
+  entries:
+    date_and_location_width: 3.8cm
+  templates:
+    education_entry:
+      main_column: |-
+        **AREA**
+        INSTITUTION
+        SUMMARY
+        HIGHLIGHTS
+    experience_entry:
+      main_column: |-
+        **POSITION**
+        COMPANY
+        SUMMARY
+        HIGHLIGHTS
+
+locale:
+  language: english
