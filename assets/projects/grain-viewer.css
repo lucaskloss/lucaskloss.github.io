@@ -1,0 +1,58 @@
+.grain-preview-card {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+
+.grain-viewport {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #14252b;
+}
+
+.grain-viewport canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+
+.grain-demo {
+  margin: 0 0 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.grain-demo figcaption {
+  padding: 0.85rem 1rem;
+  color: var(--muted-text);
+  line-height: 1.6;
+}
+
+.grain-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.grain-controls button {
+  min-height: 2.75rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.grain-demo [role="status"]:not(:empty) {
+  display: block;
+  margin-bottom: 0.5rem;
+}

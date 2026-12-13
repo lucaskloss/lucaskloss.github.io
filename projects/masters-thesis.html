@@ -6,19 +6,53 @@
         <title>Master’s Thesis | Lucas de Almeida Kloss</title>
         <script src="../script.js"></script>
         <link rel="stylesheet" href="../style.css">
+        <link rel="stylesheet" href="../assets/projects/mof5-viewer.css">
+        <script type="importmap">
+            {
+                "imports": {
+                    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+                    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+                }
+            }
+        </script>
+        <script type="module" src="../assets/projects/mof5-viewer.js"></script>
     </head>
     <body>
         <main class="project-detail">
             <a class="project-back" href="../index.html#projects">← Back to projects</a>
             <p class="hero-label">EPFL · Master’s thesis</p>
             <h1>Numerical simulation and machine learning</h1>
-            <img class="project-thumbnail" src="../assets/projects/thermal-simulation.svg"
-                 alt="Illustration of thermal contour lines" width="640" height="360">
+
             <p>
                 For my master’s thesis at EPFL, I developed a Python framework that combines
                 numerical simulation and machine learning to model and compute the thermal
                 properties of materials.
             </p>
+            <section class="mof-demo" aria-labelledby="mof-title">
+                <h2 id="mof-title">Methane inside MOF‑5</h2>
+                <figure class="mof-viewer">
+                    <div class="mof-viewport" id="mof-viewport">
+                        <p class="mof-status" role="status">The 3D view requires JavaScript and WebGL 2.</p>
+                    </div>
+                    <figcaption class="mof-details">
+                        <div class="mof-tools">
+                            <div class="mof-legend">
+                                <span>MOF‑5 framework</span>
+                                <span class="mof-methane">50 methane molecules</span>
+                            </div>
+                            <div id="mof-controls" hidden>
+                                <button type="button" id="mof-motion">Pause motion</button>
+                                <button type="button" id="mof-reset">Reset view</button>
+                            </div>
+                        </div>
+                        <span id="mof-help" hidden>Drag to orbit; scroll or pinch to zoom. With the view focused, use arrow keys and +/−.</span>
+                        The dashed box marks one 25.832 Å cubic unit cell. Molecules drift through the pores and
+                        reappear on the opposite side when they cross a cell face. The motion is illustrative,
+                        not a molecular dynamics simulation.
+                        <a href="https://github.com/iRASPA/RASPA2/blob/fd2398c807e0e0ec4d73c6dd9333539ffb11e98e/structures/mofs/cif/IRMOF-1.cif">Crystal coordinates: RASPA2</a>.
+                    </figcaption>
+                </figure>
+            </section>
             <p>
                 I used automatic differentiation, vectorization, just-in-time compilation, and
                 parallelization for large-scale scientific calculations. I also contributed to

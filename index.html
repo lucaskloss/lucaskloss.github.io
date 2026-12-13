@@ -6,6 +6,17 @@
         <title>Lucas de Almeida Kloss | Portfolio</title>
         <script src="./script.js"></script>
         <link rel="stylesheet" href="./style.css">
+        <link rel="stylesheet" href="./assets/projects/mof5-viewer.css">
+        <link rel="stylesheet" href="./assets/projects/grain-viewer.css">
+        <script type="importmap">
+            {
+                "imports": {
+                    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+                }
+            }
+        </script>
+        <script type="module" src="./assets/projects/mof5-viewer.js"></script>
+        <script type="module" src="./assets/projects/grain-viewer.js"></script>
     </head>
     <body>
         <nav class="navbar" aria-label="Main navigation">
@@ -75,26 +86,36 @@
             <section class="projects" id="projects" aria-labelledby="projects-title">
                 <h2 id="projects-title">Projects</h2>
                 <div class="project-grid">
-                    <a class="project-card" href="./projects/masters-thesis.html" aria-labelledby="thesis-title">
-                        <img class="project-thumbnail" src="./assets/projects/thermal-simulation.svg"
-                             alt="" width="640" height="360" loading="lazy">
-                        <div class="project-card-content">
-                            <p class="hero-label">EPFL · Master’s thesis</p>
-                            <h3 id="thesis-title">Numerical simulation and machine learning</h3>
-                            <p>A Python framework that combines simulation and machine learning to model the thermal properties of materials.</p>
-                            <span class="project-link" aria-hidden="true">View project →</span>
-                        </div>
-                    </a>
-                    <a class="project-card" href="./projects/buhler-internship.html" aria-labelledby="internship-title">
-                        <img class="project-thumbnail" src="./assets/projects/digital-twin.svg"
-                             alt="" width="640" height="360" loading="lazy">
-                        <div class="project-card-content">
-                            <p class="hero-label">Bühler AG · R&amp;D internship</p>
-                            <h3 id="internship-title">A digital twin for industrial equipment</h3>
-                            <p>A Python digital twin that uses numerical models and live sensor and actuator data to simulate machine behavior.</p>
-                            <span class="project-link" aria-hidden="true">View project →</span>
-                        </div>
-                    </a>
+                    <div class="mof-preview-card">
+                        <a class="project-card" href="./projects/masters-thesis.html" aria-labelledby="thesis-title">
+                            <div class="mof-viewport mof-preview" data-mof-preview aria-hidden="true">
+                                <img class="project-thumbnail" src="./assets/projects/thermal-simulation.svg"
+                                     alt="" width="640" height="360" loading="lazy">
+                            </div>
+                            <div class="project-card-content">
+                                <p class="hero-label">EPFL · Master’s thesis</p>
+                                <h3 id="thesis-title">Numerical simulation and machine learning</h3>
+                                <p>A Python framework that combines simulation and machine learning to model the thermal properties of materials.</p>
+                                <span class="project-link" aria-hidden="true">View project →</span>
+                            </div>
+                        </a>
+
+                    </div>
+                    <div class="grain-preview-card">
+                        <a class="project-card" href="./projects/buhler-internship.html" aria-labelledby="internship-title">
+                            <div class="grain-viewport" data-grain-view="preview" aria-hidden="true">
+                                <img class="project-thumbnail" src="./assets/projects/digital-twin.svg"
+                                     alt="" width="640" height="360" loading="lazy">
+                            </div>
+                            <div class="project-card-content">
+                                <p class="hero-label">Bühler AG · R&amp;D internship</p>
+                                <h3 id="internship-title">A digital twin for industrial equipment</h3>
+                                <p>A Python digital twin that uses numerical models and live sensor and actuator data to simulate machine behavior.</p>
+                                <span class="project-link" aria-hidden="true">View project →</span>
+                            </div>
+                        </a>
+
+                    </div>
                 </div>
             </section>
         </main>

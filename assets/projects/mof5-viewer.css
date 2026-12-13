@@ -1,0 +1,134 @@
+.mof-demo {
+  margin-block: 2rem;
+}
+
+.mof-demo h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+}
+
+.mof-viewer {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.mof-viewport {
+  position: relative;
+  display: grid;
+  height: clamp(18rem, 64vw, 30rem);
+  place-items: center;
+  background: #101a27;
+}
+
+.mof-viewport canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.mof-viewport canvas:active {
+  cursor: grabbing;
+}
+
+.mof-viewport canvas:focus-visible {
+  outline: 2px solid #ffc66d;
+  outline-offset: -4px;
+}
+
+.mof-preview-card {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+
+.mof-preview {
+  display: block;
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+.mof-preview canvas {
+  pointer-events: none;
+}
+
+
+.project-detail .mof-status:not(.hero-label) {
+  margin: 1rem;
+  color: #d9e5f3;
+  text-align: center;
+}
+
+.mof-details {
+  padding: 0.85rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted-text);
+}
+
+.mof-tools,
+.mof-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+}
+
+.mof-tools {
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.mof-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.mof-legend span::before {
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 1px solid #526174;
+  border-radius: 50%;
+  background: #76bbdc;
+  content: "";
+}
+
+.mof-legend .mof-methane::before {
+  background: #ffb54e;
+}
+
+.mof-tools button {
+  min-height: 2.75rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.mof-tools button:hover {
+  border-color: var(--accent);
+}
+
+.mof-tools button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#mof-help:not([hidden]) {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.mof-details a {
+  color: var(--accent);
+}
