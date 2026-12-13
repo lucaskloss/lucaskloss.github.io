@@ -21,6 +21,7 @@ from typst import TypstError
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "resume-en.yaml"
 CATALOG = ROOT / "resume-translations.yaml"
+HEADER = ROOT / "classic" / "Header.j2.typ"
 LANGUAGES = {"en": "english", "de": "german", "fr": "french"}
 TRANSLATABLE_FIELDS = {
     "area", "name", "institution", "position", "location", "summary", "highlights",
@@ -164,16 +165,17 @@ def build(output, allow_translation):
     catalog = update_translations(source["cv"], allow_translation)
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output) as temp:
-        pdfs = [Path(temp) / f"resume-{lang}.pdf" for lang in LANGUAGES]
-        for lang, pdf in zip(LANGUAGES, pdfs):
-            render_resume(source, lang, catalog, pdf)
-        for pdf in pdfs:
-            pdf.replace(output / pdf.name)
-    print(f"Built EN, DE, and FR PDFs in {output}", flush=True)
+        staging = Path(temp)
+        for lang in LANGUAGES:
+            render_resume(source, lang, catalog, staging / f"resume-{lang}.pdf")
+        # RenderCV stages the shared photo alongside the Typst sources.
+        for artifact in staging.iterdir():
+            artifact.replace(output / artifact.name)
+    print(f"Built EN, DE, and FR PDFs and Typst sources in {output}", flush=True)
 
 
 def snapshot():
-    paths = [SOURCE, CATALOG]
+    paths = [SOURCE, CATALOG, HEADER]
     try:
         photo = read_source()["cv"].get("photo")
         if isinstance(photo, str) and photo:
@@ -193,7 +195,7 @@ def snapshot():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=ROOT / "build")
-    parser.add_argument("--watch", action="store_true", help="rebuild when source files or the photo change")
+    parser.add_argument("--watch", action="store_true", help="rebuild when résumé inputs change")
     parser.add_argument("--translate", action="store_true", help="send missing strings to DeepL and save the results")
     args = parser.parse_args()
     previous = None
