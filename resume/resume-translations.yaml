@@ -20,7 +20,7 @@ BSc in Physics:
 University of Geneva:
   de: Universität Genf
   fr: Université de Genève
-Professional Experience:
+Experience:
   de: Berufserfahrung
   fr: Expérience professionnelle
 Master’s Thesis — Numerical Simulation & Machine Learning:
@@ -40,7 +40,7 @@ Software Engineering Intern — Research & Development:
   fr: Stage en développement logiciel — recherche et développement
 ? Built a digital twin of industrial equipment in Python, integrating numerical models with real-time sensor and actuator data to simulate machine behavior.
 : de: Entwicklung eines digitalen Zwillings industrieller Anlagen in Python zur Simulation des Maschinenverhaltens durch Integration numerischer Modelle und Echtzeitdaten von Sensoren und Aktoren.
-  fr: Développement en Python d’un jumeau numérique d’équipements industriels, intégrant des modèles numériques et des données de capteurs et d’actionneurs en temps réel pour simuler le comportement 
+  fr: Développement en Python d’un jumeau numérique d’équipements industriels, intégrant des modèles numériques et des données de capteurs et d’actionneurs en temps réel pour simuler le comportement
     des machines.
 Designed modular simulation components and multithreaded data processing pipelines to meet real-time requirements.:
   de: Konzeption modularer Simulationskomponenten und multithreadfähiger Datenverarbeitungspipelines zur Einhaltung von Echtzeitanforderungen.

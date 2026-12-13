@@ -3,23 +3,100 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Portfolio</title>
+        <title>Lucas de Almeida Kloss | Portfolio</title>
+        <script src="./script.js"></script>
         <link rel="stylesheet" href="./style.css">
-        <script src="./script.js" defer></script>
     </head>
     <body>
         <nav class="navbar" aria-label="Main navigation">
+            <a class="navbar-name" href="./index.html">Lucas’ Portfolio</a>
             <div class="navbar-links">
-              <a href="https://github.com/lucaskloss" target="_blank" rel="noopener noreferrer">
-                <img src="./assets/icons/github.png" width="22" height="22">
-                <span>GitHub</span>
-              </a>
-              <a href="https://www.linkedin.com/in/lucaskloss/" target="_blank" rel="noopener noreferrer">
-                <img src="./assets/icons/linkedin.png" width="22" height="22">
-                <span>LinkedIn</span>
-              </a>
+                <a href="https://github.com/lucaskloss" target="_blank" rel="noopener noreferrer">
+                    <img class="navbar-github-icon" src="./assets/icons/github.png" alt="GitHub" width="22" height="22">
+                </a>
+                <a href="https://www.linkedin.com/in/lucaskloss/" target="_blank" rel="noopener noreferrer">
+                    <img src="./assets/icons/linkedin.png" alt="LinkedIn" width="22" height="22">
+                </a>
+                <a href="mailto:lucaskloss64@gmail.com" aria-label="Email Lucas">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="14" rx="2"/>
+                        <path d="m3.5 6.5 8.5 6 8.5-6"/>
+                    </svg>
+                </a>
+                <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+                    <svg class="theme-icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+                    </svg>
+                    <svg class="theme-icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+                    </svg>
+                </button>
             </div>
         </nav>
-        <p>Welcome to my portfolio</p>
+        <main>
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="hero-content">
+                    <p class="hero-label">Applied physics · Geneva, Switzerland</p>
+                    <h1 id="hero-title">Lucas de Almeida Kloss</h1>
+                    <p class="hero-description">
+                        I work at the intersection of numerical simulation, scientific computing,
+                        and machine learning. My work includes building a digital twin for
+                        industrial equipment and developing tools to model the thermal properties
+                        of materials.
+                    </p>
+                    <a class="hero-resume" href="./resume/build/resume-en.pdf" target="_blank"
+                       rel="noopener noreferrer" aria-label="View résumé (PDF, opens in a new tab)">
+                        View résumé (PDF) <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+                <img class="hero-photo" src="./resume/Lucas_De_Almeida_Kloss.jpeg"
+                     alt="Portrait of Lucas de Almeida Kloss" width="1154" height="1276">
+            </section>
+
+            <section class="technologies" aria-labelledby="technologies-title">
+                <h2 id="technologies-title">Technologies</h2>
+                <ul class="technology-list" role="list">
+                    <li><img src="./assets/technologies/python.svg" alt="" width="24" height="24" loading="lazy">Python</li>
+                    <li><img src="./assets/technologies/c.svg" alt="" width="24" height="24" loading="lazy">C</li>
+                    <li><img src="./assets/technologies/cplusplus.svg" alt="" width="24" height="24" loading="lazy">C++</li>
+                    <li><img src="./assets/technologies/sql.svg" alt="" width="24" height="24" loading="lazy">SQL</li>
+                    <li><img src="./assets/technologies/bash.svg" alt="" width="24" height="24" loading="lazy">Bash</li>
+                    <li><img src="./assets/technologies/javascript.svg" alt="" width="24" height="24" loading="lazy">JavaScript</li>
+                    <li><img src="./assets/technologies/git.svg" alt="" width="24" height="24" loading="lazy">Git</li>
+                    <li><img src="./assets/technologies/docker.svg" alt="" width="24" height="24" loading="lazy">Docker</li>
+                    <li><img src="./assets/technologies/linux.svg" alt="" width="24" height="24" loading="lazy">Linux</li>
+                </ul>
+            </section>
+
+            <section class="projects" id="projects" aria-labelledby="projects-title">
+                <h2 id="projects-title">Projects</h2>
+                <div class="project-grid">
+                    <a class="project-card" href="./projects/masters-thesis.html" aria-labelledby="thesis-title">
+                        <img class="project-thumbnail" src="./assets/projects/thermal-simulation.svg"
+                             alt="" width="640" height="360" loading="lazy">
+                        <div class="project-card-content">
+                            <p class="hero-label">EPFL · Master’s thesis</p>
+                            <h3 id="thesis-title">Numerical simulation and machine learning</h3>
+                            <p>A Python framework that combines simulation and machine learning to model the thermal properties of materials.</p>
+                            <span class="project-link" aria-hidden="true">View project →</span>
+                        </div>
+                    </a>
+                    <a class="project-card" href="./projects/buhler-internship.html" aria-labelledby="internship-title">
+                        <img class="project-thumbnail" src="./assets/projects/digital-twin.svg"
+                             alt="" width="640" height="360" loading="lazy">
+                        <div class="project-card-content">
+                            <p class="hero-label">Bühler AG · R&amp;D internship</p>
+                            <h3 id="internship-title">A digital twin for industrial equipment</h3>
+                            <p>A Python digital twin that uses numerical models and live sensor and actuator data to simulate machine behavior.</p>
+                            <span class="project-link" aria-hidden="true">View project →</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </main>
     </body>
 </html>
