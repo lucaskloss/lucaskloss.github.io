@@ -20,7 +20,7 @@ async function mountViewer() {
     canvas.setAttribute("aria-describedby", "mof-help");
   }
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x101a27);
+  scene.background = new THREE.Color(getComputedStyle(viewport).getPropertyValue('--project-scene-bg').trim());
   scene.fog = new THREE.Fog(scene.background, 57, 110);
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 150);
   camera.position.set(37, 28, 47);
@@ -34,7 +34,7 @@ async function mountViewer() {
   const cellGeometry = new THREE.BoxGeometry(CELL_LENGTH, CELL_LENGTH, CELL_LENGTH);
   const edges = new THREE.LineSegments(
     new THREE.EdgesGeometry(cellGeometry),
-    new THREE.LineDashedMaterial({ color: 0x89a7c7, opacity: 0.7, transparent: true, dashSize: 0.5, gapSize: 0.3 }),
+    new THREE.LineDashedMaterial({ color: 0x56616e, opacity: 0.7, transparent: true, dashSize: 0.5, gapSize: 0.3 }),
   );
   cellGeometry.dispose();
   edges.computeLineDistances();
@@ -78,10 +78,10 @@ async function mountViewer() {
 
   const atoms = frameworkAtoms();
   const atomStyles = {
-    Zn: { color: 0x7ad8ed, radius: 0.64 },
-    O: { color: 0x6ba2ca, radius: 0.4 },
-    C: { color: 0x477799, radius: 0.36 },
-    H: { color: 0x91a6bd, radius: 0.22 },
+    Zn: { color: 0x7d80b0, radius: 0.64 },
+    O: { color: 0xff0d0d, radius: 0.4 },
+    C: { color: 0x202124, radius: 0.36 },
+    H: { color: 0xffffff, radius: 0.22 },
   };
   const crystalAtoms = instances(sphere, atoms.length);
   atoms.forEach(({ element, position }, index) => {
@@ -91,7 +91,7 @@ async function mountViewer() {
   });
 
   const bonds = [...frameworkBonds(atoms)];
-  const crystalBonds = instances(cylinder, bonds.length, 0x527e9e);
+  const crystalBonds = instances(cylinder, bonds.length, 0x86909b);
   bonds.forEach(([start, end], index) => {
     placeBond(crystalBonds, index, a.fromArray(start), b.fromArray(end), 0.105);
   });
@@ -99,8 +99,8 @@ async function mountViewer() {
   const { molecules, advance } = methaneSwarm(atoms);
   const tetrahedron = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]]
     .map(([x, y, z]) => new THREE.Vector3(x, y, z).setLength(1.09));
-  const carbon = instances(sphere, molecules.length, 0xffab3f, true);
-  const hydrogen = instances(sphere, molecules.length * 4, 0xffe4b2, true);
+  const carbon = instances(sphere, molecules.length, atomStyles.C.color, true);
+  const hydrogen = instances(sphere, molecules.length * 4, atomStyles.H.color, true);
   const methaneBonds = instances(cylinder, molecules.length * 4, 0xffc56d, true);
   const spinAxes = molecules.map(({ spin }) => new THREE.Vector3(...spin));
   const rotation = new THREE.Quaternion();

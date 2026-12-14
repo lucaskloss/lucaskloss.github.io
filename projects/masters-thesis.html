@@ -21,13 +21,22 @@
         <main class="project-detail">
             <a class="project-back" href="../index.html#projects">← Back to projects</a>
             <p class="hero-label">EPFL · Master’s thesis</p>
-            <h1>Numerical simulation and machine learning</h1>
+            <h1>Thermal properties of MOFs</h1>
+            <ul class="project-tech" role="list" aria-label="Thesis technologies">
+                <li><img src="../assets/technologies/python.svg" alt="Python" title="Python" width="16" height="16"></li>
+                <li><img src="../assets/technologies/cplusplus.svg" alt="C++" title="C++" width="16" height="16"></li>
+            </ul>
 
             <p>
-                For my master’s thesis at EPFL, I developed a Python framework that combines
-                numerical simulation and machine learning to model and compute the thermal
-                properties of materials.
+                For my master’s thesis at EPFL, I studied how molecular dynamics can be used to
+                compute the thermal properties of metal–organic frameworks (MOFs). I built a Python
+                framework that combines numerical simulation and machine learning, using automatic
+                differentiation, vectorization, and just-in-time compilation for large-scale calculations.
             </p>
+            <a class="hero-resume" href="../assets/projects/report.pdf" target="_blank"
+               rel="noopener" aria-label="View thesis report (PDF, opens in a new tab)">
+                View thesis report (PDF) <span aria-hidden="true">↗</span>
+            </a>
             <section class="mof-demo" aria-labelledby="mof-title">
                 <h2 id="mof-title">Methane inside MOF‑5</h2>
                 <figure class="mof-viewer">
@@ -46,6 +55,8 @@
                             </div>
                         </div>
                         <span id="mof-help" hidden>Drag to orbit; scroll or pinch to zoom. With the view focused, use arrow keys and +/−.</span>
+                        Atoms are white for hydrogen, black for carbon, red for oxygen, and blue-gray for zinc.
+                        Gold bonds distinguish the methane molecules from the framework.
                         The dashed box marks one 25.832 Å cubic unit cell. Molecules drift through the pores and
                         reappear on the opposite side when they cross a cell face. The motion is illustrative,
                         not a molecular dynamics simulation.
@@ -53,11 +64,7 @@
                     </figcaption>
                 </figure>
             </section>
-            <p>
-                I used automatic differentiation, vectorization, just-in-time compilation, and
-                parallelization for large-scale scientific calculations. I also contributed to
-                the C++ integration layer of Metatensor, an open-source scientific software project.
-            </p>
+            <p>I also contributed to the C++ integration layer of Metatensor, an open-source scientific software project.</p>
         </main>
     </body>
 </html>

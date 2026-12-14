@@ -1,8 +1,8 @@
 :root {
   color-scheme: light;
-  --page-bg: #f2f3f5;
-  --navbar-bg: #e7e9ed;
-  --surface: #fafafa;
+  --page-bg: #f8fafc;
+  --project-scene-bg: #e2e5e9;
+  --surface: #ffffff;
   --border: #c8cdd5;
   --text: #1c212b;
   --muted-text: #495260;
@@ -15,9 +15,8 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page-bg: #23252a;
-  --navbar-bg: #2c3036;
-  --surface: #2e3238;
+  --page-bg: #161c26;
+  --surface: #202938;
   --border: #494f58;
   --text: #f1f2f4;
   --muted-text: #c6cbd3;
@@ -42,7 +41,7 @@ body {
   gap: 0.5rem 1rem;
   padding: 0.75rem clamp(1rem, 4vw, 1.5rem);
   border-bottom: 1px solid var(--border);
-  background-color: var(--navbar-bg);
+  background-color: var(--page-bg);
 }
 
 .navbar a {
@@ -165,6 +164,19 @@ body {
   outline-offset: 5px;
 }
 
+
+.hero-projects {
+  color: var(--accent);
+  font-weight: 650;
+  text-underline-offset: 0.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card canvas {
+    visibility: hidden;
+  }
+}
+
 .hero-photo {
   display: block;
   width: 100%;
@@ -173,6 +185,7 @@ body {
   border-radius: 1rem;
 }
 
+.background,
 .technologies,
 .projects,
 .project-detail {
@@ -182,15 +195,66 @@ body {
   padding: 0 clamp(1.25rem, 4vw, 2rem) 3rem;
 }
 
+.background h2,
 .technologies h2,
 .projects h2 {
   margin: 0 0 1rem;
   font-size: clamp(1.25rem, 3vw, 1.5rem);
 }
 
-.technology-list {
+.background {
+  text-align: center;
+}
+
+.background-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+  line-height: 1.5;
+}
+
+.background-list li {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  align-items: start;
+  gap: 0.65em;
+}
+
+.background-logo {
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: 1em;
+  margin-top: 0.25em;
+  object-fit: contain;
+}
+
+.background-logo-buhler {
+  filter: brightness(0);
+}
+
+[data-theme="dark"] .background-logo-buhler {
+  filter: none;
+}
+
+.background-list p {
+  margin: 0;
+}
+
+.background-list .background-meta {
+  color: var(--muted-text);
+}
+
+.background-list a {
+  color: var(--accent);
+}
+
+.technology-list {
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
   margin: 0;
   padding: 0;
@@ -198,20 +262,23 @@ body {
 }
 
 .technology-list li {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.65rem;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 2.75rem;
+  height: 2.75rem;
   border: 1px solid var(--border);
   border-radius: 0.5rem;
-  background-color: var(--surface);
-  font-size: 0.875rem;
-  font-weight: 600;
+  background: var(--surface);
 }
 
-.technology-list img {
+[data-theme="dark"] .technology-list li:has(img[alt="pandas"]) {
+  background: #f8fafc;
+}
+
+.technology-list img,
+.project-tech img {
   display: block;
-  flex: none;
   object-fit: contain;
 }
 
@@ -271,6 +338,16 @@ body {
   margin: 0.5rem 0 1rem;
 }
 
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  margin: 0 0 0.85rem;
+  padding: 0;
+  list-style: none;
+}
+
+
 .project-link,
 .project-back {
   color: var(--accent);
@@ -304,7 +381,9 @@ body {
   border-radius: 0.75rem;
 }
 
+
 @media (max-width: 44rem) {
+  .background,
   .technologies,
   .projects,
   .project-detail {

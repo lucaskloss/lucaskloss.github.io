@@ -1,4 +1,4 @@
-Official logo assets, downloaded 2026-11-20. Files are unmodified.
+Logo asset sources. Files are unmodified.
 
 GitHub: GitHub Logos/PNG/GitHub_Invertocat_White.png
 Brand page: https://brand.github.com/foundations/logo
@@ -8,3 +8,12 @@ LinkedIn: in-logo/LI-In-Bug.png
 Brand page: https://brand.linkedin.com/in-logo
 Download page: https://brand.linkedin.com/downloads
 Download: https://content.linkedin.com/content/dam/me/business/en-us/amp/xbu/linkedin-revised-brand-guidelines/logos/in-logo.zip
+
+EPFL (epfl.svg):
+https://www.epfl.ch/wp-content/themes/wp-theme-2018/assets/svg/epfl-logo.svg
+
+University of Geneva (unige.svg), from Wikimedia Commons:
+https://commons.wikimedia.org/wiki/File:Uni_GE_logo.svg
+
+Bühler (buhler.svg), white logo from the Bühler website:
+https://www.buhlergroup.com/etc.clientlibs/buhlergroup/clientlibs/clientlibs-base/resources/images/new%20navigation%20icons/Logo.svg

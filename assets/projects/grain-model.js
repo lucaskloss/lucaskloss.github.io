@@ -16,12 +16,15 @@ const DROP = REPOSE_SLOPE * CELL;
 const DIAGONAL_DROP = DROP * Math.SQRT2;
 
 // heights[z][x] are cell-average depths; z increases toward the open long edge.
-export function createGrainBed() {
-  const heights = Array.from({ length: ROWS }, (_, z) => Float64Array.from({ length: COLS }, (_, x) => {
-    const dx = Math.max(0, Math.abs(x - CX) - FEED_HALF_COLS);
-    const dz = Math.max(0, Math.abs(z - CZ) - FEED_HALF_ROWS);
-    return Math.max(0.55, 3.8 - DROP * Math.hypot(dx, dz));
-  }));
+export function createGrainBed({ empty = false } = {}) {
+  const heights = Array.from({ length: ROWS }, (_, z) => {
+    if (empty) return new Float64Array(COLS);
+    return Float64Array.from({ length: COLS }, (_, x) => {
+      const dx = Math.max(0, Math.abs(x - CX) - FEED_HALF_COLS);
+      const dz = Math.max(0, Math.abs(z - CZ) - FEED_HALF_ROWS);
+      return Math.max(0.55, 3.8 - DROP * Math.hypot(dx, dz));
+    });
+  });
   const delta = Array.from({ length: ROWS }, () => new Float64Array(COLS));
 
   function exchange(z, x, nz, nx, limit) {
@@ -51,8 +54,9 @@ export function createGrainBed() {
     }
   }
 
-  function step(feedScale = 1) {
+  function step(feedScale = 1, outletScale = 1) {
     if (!Number.isFinite(feedScale) || feedScale < 0) throw new RangeError('feedScale must be finite and nonnegative');
+    if (!Number.isFinite(outletScale) || outletScale < 0) throw new RangeError('outletScale must be finite and nonnegative');
     const added = BASE_FLOW * DT * feedScale;
     const depth = added / (FEED_CELLS * AREA);
     for (let z = CZ - FEED_HALF_ROWS; z <= CZ + FEED_HALF_ROWS; z++) {
@@ -60,9 +64,10 @@ export function createGrainBed() {
     }
 
     const outlet = heights[ROWS - 1];
+    const outletDepth = OUTLET_DEPTH * outletScale;
     let removedDepth = 0;
     for (let x = 0; x < COLS; x++) {
-      const take = Math.min(outlet[x], OUTLET_DEPTH);
+      const take = Math.min(outlet[x], outletDepth);
       outlet[x] -= take;
       removedDepth += take;
     }

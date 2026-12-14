@@ -20,7 +20,7 @@
   display: grid;
   height: clamp(18rem, 64vw, 30rem);
   place-items: center;
-  background: #101a27;
+  background: var(--project-scene-bg);
 }
 
 .mof-viewport canvas {
@@ -61,7 +61,7 @@
 
 .project-detail .mof-status:not(.hero-label) {
   margin: 1rem;
-  color: #d9e5f3;
+  color: #303943;
   text-align: center;
 }
 
@@ -93,15 +93,15 @@
 
 .mof-legend span::before {
   width: 0.65rem;
-  height: 0.65rem;
+  height: 0.2rem;
   border: 1px solid #526174;
-  border-radius: 50%;
-  background: #76bbdc;
+  border-radius: 1rem;
+  background: #86909b;
   content: "";
 }
 
 .mof-legend .mof-methane::before {
-  background: #ffb54e;
+  background: #ffc56d;
 }
 
 .mof-tools button {

@@ -3,19 +3,20 @@ import { CELL, COLS, ROWS, DT, FEED_HALF_COLS, FEED_HALF_ROWS, createGrainBed } 
 const viewport = document.querySelector('[data-grain-view]');
 const preview = viewport.dataset.grainView === 'preview';
 const motion = document.querySelector('[data-grain-motion]');
-const feed = document.querySelector('[data-grain-feed]');
+const inflow = document.querySelector('#grain-inflow');
+const outflow = document.querySelector('#grain-outflow');
 
 async function mount() {
   const THREE = await import('three');
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, preview ? 1.5 : 2));
-  renderer.setClearColor(0x14252b);
+  renderer.setClearColor(new THREE.Color(getComputedStyle(viewport).getPropertyValue('--project-scene-bg').trim()));
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100);
   camera.position.set(8, 13, 22);
   camera.lookAt(0, 2.2, 0);
-  scene.add(new THREE.HemisphereLight(0xfff3d6, 0x768e98, 2.1));
-  const sun = new THREE.DirectionalLight(0xffe4ae, 2.4);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 2.1));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.4);
   sun.position.set(-7, 12, 6);
   scene.add(sun);
 
@@ -24,15 +25,15 @@ async function mount() {
   const feedWidth = (2 * FEED_HALF_COLS + 1) * CELL;
   const feedDepth = (2 * FEED_HALF_ROWS + 1) * CELL;
   const chuteY = 6;
-  const steel = new THREE.MeshStandardMaterial({ color: 0x51777a, metalness: 0.35, roughness: 0.55 });
-  const teal = new THREE.MeshStandardMaterial({ color: 0x4bceb8 });
+  const steel = new THREE.MeshStandardMaterial({ color: 0x757575, metalness: 0.35, roughness: 0.55 });
+  const outlet = new THREE.MeshStandardMaterial({ color: 0x424242, metalness: 0.35, roughness: 0.55 });
   function beam(w, h, d, x, y, z, material = steel) {
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
     mesh.position.set(x, y, z);
     scene.add(mesh);
   }
   beam(width + 0.35, 0.24, depth + 0.32, 0, -0.15, 0);
-  beam(width + 0.35, 0.14, 0.2, 0, 0, depth / 2 + 0.12, teal);
+  beam(width + 0.35, 0.14, 0.2, 0, 0, depth / 2 + 0.12, outlet);
   for (const sign of [-1, 1]) {
     beam(0.14, 0.5, depth, sign * (width / 2 + 0.07), 0.12, 0);
     beam(0.15, 0.48, feedDepth, sign * feedWidth / 2, chuteY + 0.24, 0);
@@ -69,22 +70,25 @@ async function mount() {
   const gold = new THREE.Color(0xffdb86);
   const tint = new THREE.Color();
   const fleck = Array.from({ length: top.count }, () => Math.random() * 0.15);
-  let bed = createGrainBed();
+  let bed = createGrainBed({ empty: true });
+  const timeScale = 8;
 
   // These few falling kernels indicate the source and sink; the grid carries the mass.
-  const feedCount = 100;
+  const feedCount = 200;
   const kernels = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 6, 4),
-    new THREE.MeshStandardMaterial({ color: 0xf8c76b }), feedCount + 3 * COLS);
+    new THREE.MeshStandardMaterial({ color: 0xf8c76b }), feedCount + 6 * COLS);
   kernels.frustumCulled = false;
   scene.add(kernels);
   const pose = new THREE.Object3D();
-  const samples = Array.from({ length: kernels.count }, () => [Math.random(), Math.random(), Math.random()]);
+  const samples = Array.from({ length: kernels.count }, () => Array.from({ length: 4 }, () => Math.random()));
   let elapsed = 0;
+  let feedScale = 1, outletScale = 1;
   function updateBed() {
     for (let i = 0; i < top.count; i++) {
       const h = bed.heights[Math.floor(i / COLS)][i % COLS];
       top.setY(i, h);
       tint.copy(ochre).lerp(gold, Math.min(1, h / chuteY + fleck[i]));
+      tint.lerp(steel.color, Math.max(0, 1 - h / 0.035));
       colors.setXYZ(i, tint.r, tint.g, tint.b);
     }
     rim.forEach((cell, i) => side.setY(2 * i, top.getY(cell)));
@@ -92,7 +96,7 @@ async function mount() {
     terrain.computeVertexNormals();
     skirt.computeVertexNormals();
 
-    samples.forEach(([u, v, phase], i) => {
+    samples.forEach(([u, v, phase, density], i) => {
       const isFeed = i < feedCount;
       const t = (phase + elapsed * (isFeed ? 1.4 : 2.1)) % 1;
       let visible;
@@ -101,12 +105,12 @@ async function mount() {
         const z = (v - 0.5) * feedDepth;
         const h = bed.heights[Math.round(z / CELL + (ROWS - 1) / 2)][Math.round(x / CELL + (COLS - 1) / 2)];
         pose.position.set(x, chuteY - (chuteY - h) * t * t, z);
-        visible = (!feed || feed.checked) && h < chuteY;
+        visible = elapsed > 0 && density < feedScale / 2 && h < chuteY;
       } else {
         const col = (i - feedCount) % COLS;
         pose.position.set((col - (COLS - 1) / 2 + 0.6 * (u - 0.5)) * CELL,
           -0.08 - 0.84 * t * t, depth / 2 + 0.16 + 0.4 * t);
-        visible = bed.heights[ROWS - 1][col] > 1e-4;
+        visible = density < outletScale / 2 && bed.heights[ROWS - 1][col] > 1e-4;
       }
       pose.scale.set(0.042, 0.08, 0.038).multiplyScalar(visible ? 1 : 0);
       pose.rotation.z = 0.65 * Math.sin(phase * 10 + 4 * t);
@@ -131,16 +135,16 @@ async function mount() {
     draw();
   }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let playing = !reduced.matches;
+  let playing = preview && !reduced.matches;
   let visible = false;
   let frame = null, previous = null, pending = 0;
   function tick(now) {
-    pending += previous === null ? 0 : Math.min((now - previous) / 1000, 0.12);
+    pending += previous === null ? 0 : timeScale * Math.min((now - previous) / 1000, 0.12);
     previous = now;
     if (pending >= DT) {
       while (pending >= DT) {
-        bed.step(!feed || feed.checked ? 1 : 0);
-        elapsed += DT;
+        bed.step(feedScale, outletScale);
+        elapsed += DT / timeScale;
         pending -= DT;
       }
       updateBed();
@@ -157,14 +161,32 @@ async function mount() {
     }
   }
   motion?.addEventListener('click', () => { playing = !playing; sync(); });
-  feed?.addEventListener('change', () => { updateBed(); draw(); });
-  document.querySelector('[data-grain-reset]')?.addEventListener('click', () => {
-    bed = createGrainBed();
-    pending = elapsed = 0;
-    feed.checked = true;
-    updateBed();
-    draw();
-  });
+  if (inflow && outflow) {
+    function syncRates() {
+      feedScale = inflow.valueAsNumber / 100;
+      outletScale = outflow.valueAsNumber / 100;
+      for (const slider of [inflow, outflow]) {
+        document.querySelector(`output[for="${slider.id}"]`).value = `${slider.value}%`;
+        slider.setAttribute('aria-valuetext', `${slider.value}% of default`);
+      }
+    }
+    function refreshRates() {
+      syncRates();
+      updateBed();
+      draw();
+    }
+    inflow.addEventListener('input', refreshRates);
+    outflow.addEventListener('input', refreshRates);
+    document.querySelector('[data-grain-reset]').addEventListener('click', () => {
+      bed = createGrainBed({ empty: true });
+      pending = elapsed = 0;
+      previous = null;
+      inflow.value = inflow.defaultValue;
+      outflow.value = outflow.defaultValue;
+      refreshRates();
+    });
+    syncRates();
+  }
   reduced.addEventListener('change', ({ matches }) => {
     if (preview || matches) playing = !matches;
     sync();

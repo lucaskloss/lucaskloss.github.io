@@ -11,12 +11,12 @@ const close = (a, b, tolerance = 1e-10) => assert.ok(Math.abs(a - b) <= toleranc
 const volume = h => h.reduce((v, row) => row.reduce((s, depth) => s + depth * area, v), 0);
 
 test('one tick feeds only the central rectangle and withdraws equally along the positive-z edge', () => {
-  for (const scale of [0.5, 1, 2]) {
+  for (const [feedScale, outletScale] of [[0.5, 2], [1, 1], [2, 0], [0, 0.5]]) {
     const { heights, step } = createGrainBed();
     heights.forEach(row => row.fill(1)); // Shallow differences isolate source and sink from relaxation.
-    const { added, removed } = scale === 1 ? step() : step(scale);
-    close(added, 0.42 * DT * scale);
-    close(removed, 0.42 * DT);
+    const { added, removed } = step(feedScale, outletScale);
+    close(added, 0.42 * DT * feedScale);
+    close(removed, 0.42 * DT * outletScale);
     const cells = (2 * FEED_HALF_COLS + 1) * (2 * FEED_HALF_ROWS + 1);
     for (let z = 0; z < ROWS; z++) {
       for (let x = 0; x < COLS; x++) {
@@ -27,9 +27,22 @@ test('one tick feeds only the central rectangle and withdraws equally along the 
   }
 });
 
+test('an empty bed fills from the center before grain reaches the outlet', () => {
+  const { heights, step } = createGrainBed({ empty: true });
+  assert.equal(volume(heights), 0);
+  const { added, removed } = step();
+  assert.ok(added > 0);
+  assert.equal(removed, 0);
+  close(volume(heights), added);
+  assert.ok(heights[cz][cx] > 0);
+  assert.ok(heights[ROWS - 1].every(depth => depth === 0));
+  let discharge = 0;
+  for (let i = 0; i < 3000 && discharge === 0; i++) discharge = step().removed;
+  assert.ok(discharge > 0);
+});
+
 test('zero feed: each outlet is capped locally and dry cells do not borrow capacity', () => {
-  const { heights, step } = createGrainBed();
-  heights.forEach(row => row.fill(0));
+  const { heights, step } = createGrainBed({ empty: true });
   const outlet = heights[ROWS - 1];
   const cap = 0.42 * DT / (COLS * area);
   outlet[0] = cap / 3;
@@ -70,16 +83,17 @@ test('a corner pile avalanches to repose without leaking, wrapping, or creeping 
   assert.equal(heights[cz][cx], 0.9 * REPOSE_SLOPE * CELL);
 });
 
-test('loaded bed flows immediately and conserves volume under sustained, stopped, and restarted feed', () => {
+test('loaded bed flows immediately and conserves volume as feed and discharge rates change', () => {
   const { heights, step } = createGrainBed();
   assert.equal(heights.length, ROWS);
   assert.ok(heights.every(row => row instanceof Float64Array && row.length === COLS));
   let expected = volume(heights);
   for (let i = 0; i < 1800; i++) {
-    const scale = i < 600 ? 1 : i < 1200 ? 0 : 1.5;
-    const { added, removed } = step(scale);
+    const feedScale = i < 600 ? 1 : i < 1200 ? 0 : 1.5;
+    const outletScale = i < 400 ? 1 : i < 1000 ? 0 : 2;
+    const { added, removed } = i === 0 ? step() : step(feedScale, outletScale);
     if (i === 0) close(removed, 0.42 * DT);
-    assert.ok(removed >= 0 && removed <= 0.42 * DT + 1e-12);
+    assert.ok(removed >= 0 && removed <= 0.42 * DT * outletScale + 1e-12);
     expected += added - removed;
     if ((i + 1) % 60 === 0) {
       close(volume(heights), expected, 1e-8);

@@ -7,7 +7,7 @@
 .grain-viewport {
   position: relative;
   aspect-ratio: 16 / 9;
-  background: #14252b;
+  background: var(--project-scene-bg);
 }
 
 .grain-viewport canvas {
@@ -39,6 +39,34 @@
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
   margin-bottom: 0.6rem;
+}
+
+.grain-rates {
+  flex-basis: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.75rem;
+}
+
+.grain-rates label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.grain-rates output {
+  min-width: 4ch;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.grain-rates input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  margin: 0;
+  accent-color: var(--accent);
 }
 
 .grain-controls button {

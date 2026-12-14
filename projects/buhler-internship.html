@@ -17,40 +17,49 @@
             <a class="project-back" href="../index.html#projects">← Back to projects</a>
             <p class="hero-label">Bühler AG · R&amp;D internship</p>
             <h1>A digital twin for industrial equipment</h1>
+            <ul class="project-tech" role="list" aria-label="Internship technologies">
+                <li><img src="../assets/technologies/python.svg" alt="Python" title="Python" width="16" height="16"></li>
+                <li><img src="../assets/technologies/git.svg" alt="Git" title="Git" width="16" height="16"></li>
+            </ul>
 
             <p>
                 During my software engineering internship at Bühler, I built a Python digital
                 twin that combined numerical models with real-time sensor and actuator data to
-                simulate how industrial equipment behaves.
+                simulate how industrial equipment behaves. I also built monitoring and visualization
+                tools so the team could inspect the simulation and analyze operational data.
             </p>
             <section aria-labelledby="grain-title">
-                <h2 id="grain-title">Wheat flow through a grain bed</h2>
+                <h2 id="grain-title">Interactive demo: wheat flow</h2>
+                <p>This public demo illustrates grain flow with a simplified height grid. It is not the internship digital twin.</p>
                 <figure class="grain-demo">
                     <div class="grain-viewport" data-grain-view="detail">
-                        <img class="project-thumbnail" src="../assets/projects/digital-twin.svg"
-                             alt="Illustration of the digital twin" width="640" height="360">
+                        <img class="project-thumbnail" src="../assets/projects/grain-poster.webp"
+                             alt="Wheat entering the center of a grain bed and draining along the front edge" width="640" height="360">
                     </div>
                     <figcaption>
                         <div class="grain-controls" hidden>
-                            <button type="button" data-grain-motion>Pause simulation</button>
-                            <label><input type="checkbox" data-grain-feed checked> Center feed</label>
-                            <button type="button" data-grain-reset>Reset bed</button>
+                            <button type="button" data-grain-motion>Play simulation</button>
+                            <button type="button" data-grain-reset>Restart simulation</button>
+                            <div class="grain-rates">
+                                <label for="grain-inflow">Inflow rate <output for="grain-inflow" aria-hidden="true">100%</output></label>
+                                <input id="grain-inflow" type="range" min="0" max="200" step="5" value="100">
+                                <label for="grain-outflow">Outflow rate <output for="grain-outflow" aria-hidden="true">100%</output></label>
+                                <input id="grain-outflow" type="range" min="0" max="200" step="5" value="100">
+                            </div>
                         </div>
                         <span data-grain-status role="status"></span>
-                        Gold is wheat; the teal slot is the outlet. Each grid cell stores a grain depth.
+                        The tray starts empty. Press Play to start the inflow. The simulation runs at 8× speed so
+                        you can see the grain reach the outlet sooner. Gold is wheat; the dark-gray slot is the outlet.
+                        Each grid cell stores a grain depth.
                         Feed is spread evenly beneath the central chute. When the surface gets steeper
                         than 32°, wheat slides into neighboring cells. Every cell along the front long
-                        edge discharges at the same rate while it has grain. Switch off the feed to see
-                        which slopes keep moving and which settle. This is an illustrative model,
+                        edge discharges at the same rate while it has grain. At 100%, the inlet rate and
+                        outlet capacity match. Set either slider to 0% to stop that flow. This is an illustrative model,
                         not a calibrated simulation of Bühler equipment.
                     </figcaption>
                 </figure>
             </section>
-            <p>
-                I designed modular simulation components and multithreaded data pipelines to
-                meet real-time requirements, and built monitoring and visualization tools to
-                help the team analyze simulation behavior and operational data.
-            </p>
+
         </main>
     </body>
 </html>
