@@ -25,6 +25,33 @@
   systemTheme.addEventListener("change", applyTheme);
 
   document.addEventListener("DOMContentLoaded", () => {
+    const row = document.querySelector("#project-row");
+    if (!row) return;
+
+    const controls = document.querySelector(".project-arrows");
+    const [previous, next] = controls.querySelectorAll("button");
+
+    function updateArrows() {
+      const end = row.scrollWidth - row.clientWidth;
+      controls.hidden = end <= 1;
+      previous.disabled = row.scrollLeft <= 1;
+      next.disabled = row.scrollLeft >= end - 1;
+    }
+
+    function move(direction) {
+      const [first, second] = row.children;
+      const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+      row.scrollBy({ left: direction * step });
+    }
+
+    previous.addEventListener("click", () => move(-1));
+    next.addEventListener("click", () => move(1));
+    row.addEventListener("scroll", updateArrows);
+    new ResizeObserver(updateArrows).observe(row);
+    updateArrows();
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
     toggle = document.querySelector(".theme-toggle");
     if (!toggle) return;
 

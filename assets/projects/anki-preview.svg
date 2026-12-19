@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <title>From a highlighted word to a vocabulary card</title>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="0">
+      <stop stop-color="#fffdf5"/>
+      <stop offset=".45" stop-color="#faf5e9"/>
+      <stop offset=".5" stop-color="#d6cdbb"/>
+      <stop offset=".56" stop-color="#fff9ec"/>
+      <stop offset="1" stop-color="#fffef8"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#18365e"/>
+      <stop offset="1" stop-color="#548fa5"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#163453" flood-opacity=".24"/>
+    </filter>
+    <clipPath id="picture"><rect x="389" y="70" width="182" height="121" rx="10"/></clipPath>
+  </defs>
+  <rect width="640" height="360" fill="#e2e5e9"/>
+  <circle cx="318" cy="180" r="146" fill="#edf1f4"/>
+  <g transform="rotate(-7 177 190)">
+    <rect x="35" y="99" width="275" height="191" rx="9" fill="#235471" filter="url(#shadow)"/>
+    <path d="M45 101Q108 78 172 102Q235 78 300 101V278Q237 264 172 284Q104 264 45 278Z" fill="#d2c7b5"/>
+    <path d="M45 94Q108 71 172 95Q235 71 300 94V269Q237 255 172 275Q104 255 45 269Z" fill="url(#paper)"/>
+    <path d="M113 84Q123 84 134 87V136L123 127L113 136Z" fill="#c7543e"/>
+    <g fill="none" stroke="#91a0a9" stroke-width="4" stroke-linecap="round">
+      <path d="M63 125H100M63 143H150M63 161H143M63 179H150M63 197H122M63 224H149M63 242H135"/>
+      <path d="M194 177H278M194 195H253M194 222H274M194 240H263"/>
+    </g>
+    <rect x="189" y="127" width="65" height="25" rx="4" fill="#ffda74"/>
+    <g font-family="Georgia,serif" font-size="19" fill="#223a54">
+      <text x="194" y="119">Au loin, un</text>
+      <text x="194" y="146" font-weight="bold">phare</text>
+    </g>
+  </g>
+  <g transform="rotate(5 480 180)" filter="url(#shadow)">
+    <rect x="380" y="55" width="210" height="260" rx="17" fill="#39688b" transform="rotate(6 480 180)"/>
+    <rect x="379" y="53" width="210" height="260" rx="17" fill="#99bdcd" transform="rotate(3 480 180)"/>
+    <rect x="375" y="56" width="210" height="252" rx="17" fill="#fff"/>
+    <g clip-path="url(#picture)">
+      <rect x="389" y="70" width="182" height="121" fill="url(#sky)"/>
+      <path d="M492 109L386 80V125Z" fill="#ffdf88" opacity=".78"/>
+      <circle cx="542" cy="95" r="10" fill="#fff3ce"/>
+      <path d="M389 162Q426 150 465 163T571 156V192H389Z" fill="#61b5bd"/>
+      <path d="M389 177L440 180L469 153L516 150L571 180V195H389Z" fill="#153655"/>
+      <path d="M485 117H504L511 158H478Z" fill="#fffbeb"/>
+      <path d="M483 130H506L508 142H481Z" fill="#d75942"/>
+      <rect x="485" y="102" width="19" height="14" rx="2" fill="#ffda74" stroke="#17344f" stroke-width="3"/>
+      <path d="M480 102L495 91L509 102ZM479 114H510V119H479Z" fill="#d75942"/>
+      <path d="M403 170H427M532 178H560M454 184H488" stroke="#a0dbdd" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <text x="480" y="235" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="39" fill="#18365e">phare</text>
+    <path d="M446 250H514" stroke="#ffcd58" stroke-width="4" stroke-linecap="round"/>
+    <text x="480" y="282" text-anchor="middle" font-family="system-ui,sans-serif" font-size="23" fill="#365777">lighthouse</text>
+  </g>
+  <path d="M256 123Q321 70 368 140" fill="none" stroke="#245795" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 10"/>
+  <path d="M347 136L369 142L371 119" fill="none" stroke="#245795" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -24,14 +24,14 @@
   colors-links: rgb(128, 0, 32),
   colors-footer: rgb(128, 128, 128),
   colors-top-note: rgb(128, 128, 128),
-  typography-line-spacing: 0.75em,
+  typography-line-spacing: 0.6em,
   typography-alignment: "justified",
   typography-date-and-location-column-alignment: right,
-  typography-font-family-body: "Source Sans 3",
-  typography-font-family-name: "Source Sans 3",
-  typography-font-family-headline: "Source Sans 3",
-  typography-font-family-connections: "Source Sans 3",
-  typography-font-family-section-titles: "Source Sans 3",
+  typography-font-family-body: "EB Garamond",
+  typography-font-family-name: "EB Garamond",
+  typography-font-family-headline: "EB Garamond",
+  typography-font-family-connections: "EB Garamond",
+  typography-font-family-section-titles: "EB Garamond",
   typography-font-size-body: 10pt,
   typography-font-size-name: 30pt,
   typography-font-size-headline: 10pt,
@@ -59,11 +59,11 @@
   header-connections-space-between-connections: 0.5cm,
   section-titles-type: "with_partial_line",
   section-titles-line-thickness: 0.5pt,
-  section-titles-space-above: 0.35cm,
-  section-titles-space-below: 0.25cm,
+  section-titles-space-above: 0.30cm,
+  section-titles-space-below: 0.20cm,
   sections-allow-page-break: true,
   sections-space-between-text-based-entries: 0.3em,
-  sections-space-between-regular-entries: 1.2em,
+  sections-space-between-regular-entries: 1em,
   entries-date-and-location-width: 3.8cm,
   entries-side-space: 0.2cm,
   entries-space-between-columns: 0.1cm,
@@ -81,7 +81,7 @@
   date: datetime(
     year: 2026,
     month: 12,
-    day: 13,
+    day: 19,
   ),
 )
 
@@ -105,6 +105,7 @@
 #connections(
   [#link("https://github.com/lucaskloss", icon: false, if-underline: false, if-color: false)[#connection-with-icon("github")[lucaskloss]]],
   [#link("https://linkedin.com/in/lucaskloss", icon: false, if-underline: false, if-color: false)[#connection-with-icon("linkedin")[lucaskloss]]],
+  [#link("https://lucaskloss.github.io/", icon: false, if-underline: false, if-color: false)[#connection-with-icon("link")[lucaskloss.github.io]]],
 )
 
   ],
@@ -115,39 +116,41 @@
 
 == Formation
 
-#education-entry(
-  [
-    #strong[Master en physique appliquée — physique numérique et apprentissage automatique]
+#regular-entry(
+  [ ],
+  [ ],
+  main-column-second-row: [
+    #v(2.5pt)
+    #grid(
+      columns: (1fr, auto),
+      column-gutter: 8pt,
+      align: (left, right),
+      [#strong[Master en physique appliquée — physique numérique et apprentissage automatique]
 
-    EPFL
+        EPFL],
+      [#strong[2024 – 2026]
 
-  ],
-  [
-    Lausanne, Suisse
-
-    2024 – 2026
-
-  ],
-  degree-column: [
-    
+        Lausanne, Suisse],
+    )
   ],
 )
 
-#education-entry(
-  [
-    #strong[Bachelor en physique]
+#regular-entry(
+  [ ],
+  [ ],
+  main-column-second-row: [
+    #v(2.5pt)
+    #grid(
+      columns: (1fr, auto),
+      column-gutter: 8pt,
+      align: (left, right),
+      [#strong[Bachelor en physique]
 
-    Université de Genève
+        Université de Genève],
+      [#strong[2020 – 2024]
 
-  ],
-  [
-    Genève, Suisse
-
-    2020 – 2024
-
-  ],
-  degree-column: [
-    
+        Genève, Suisse],
+    )
   ],
 )
 
@@ -159,17 +162,19 @@
 
     EPFL
 
-    - Développement d’un framework Python combinant la simulation numérique et l’apprentissage automatique pour modéliser et calculer les propriétés thermiques des matériaux.
+    - Développement d’un framework Python pour étudier la capacité thermique de réseaux métallo-organiques par simulation de dynamique moléculaire dans LAMMPS.
 
-    - Conception d’algorithmes numériques efficaces pour le calcul scientifique à grande échelle, avec différentiation automatique, vectorisation, compilation à la volée (JIT) et parallélisation.
+    - Prédiction des énergies et des forces à l’aide de potentiels Point Edge Transformer préentraînés combinant réseaux de neurones sur graphes et mécanismes d’attention locale.
+
+    - Calcul approché des matrices hessiennes par différentiation automatique creuse et détermination des fréquences de vibration et des capacités thermiques harmoniques à partir des valeurs propres des hessiennes pondérées par les masses.
 
     - Contribution à des logiciels scientifiques libres, notamment à la couche d’intégration C++ de Metatensor.
 
   ],
   [
-    Lausanne, Suisse
+    #strong[Juil 2026 – Nov 2026]
 
-    Juil 2026 – Nov 2026
+    Lausanne, Suisse
 
   ],
 )
@@ -188,22 +193,20 @@
 
   ],
   [
-    Lausanne, Suisse
+    #strong[Jan 2026 – Juin 2026]
 
-    Jan 2026 – Juin 2026
+    Lausanne, Suisse
 
   ],
 )
 
-== Compétences techniques
+== Compétences
 
-#strong[Programmation et outils:] Python, C\/C++, SQL, Bash, JavaScript, Git, Docker, Linux
+#strong[Programmation:] Python, C\/C++, SQL, Bash, JavaScript ; React, PyTorch, pandas, OpenCV, Metatensor ; Git, Docker, Linux
 
-#strong[Méthodes quantitatives:] Analyse statistique, systèmes dynamiques, méthodes numériques, analyse de séries temporelles, analyse de données
+#strong[Informatique:] Réseaux informatiques, systèmes d’exploitation, bases de données, développement web full stack, structures de données et algorithmes, conception modulaire, programmation concurrente, calcul parallèle, tests automatisés, CI\/CD
 
-#strong[Apprentissage automatique:] Apprentissage profond, régression, classification, clustering, ingénierie des variables, différentiation automatique, traitement automatique du langage naturel (TALN), vision par ordinateur
-
-#strong[Calcul scientifique:] Simulation numérique, calcul haute performance, calcul parallèle
+#strong[Apprentissage automatique:] Traitement automatique du langage naturel (TALN), vision par ordinateur, science des données, apprentissage profond, régression, classification, clustering, ingénierie des variables
 
 == Langues
 

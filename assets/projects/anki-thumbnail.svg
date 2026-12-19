@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <title>From a line of literature to an Anki flashcard</title>
+  <desc>Lines from Faust, Hagakure and Inferno highlight Mensch, 武士道 and speranza, then show their English meanings: human being, the way of the warrior and hope.</desc>
+  <style>
+    text { font-family: Georgia, 'Times New Roman', serif; fill: #18365e; }
+    .japanese text { font-family: 'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', sans-serif; }
+    text.translation { font-family: system-ui, sans-serif; fill: #365777; }
+    .source { font-size: 23px; fill: #365777; }
+    .page, .japanese, .italian { opacity: 0; }
+    .word { transform: translate(221px, 123px) scale(1.16); }
+    .marker { transform-box: fill-box; transform-origin: left center; }
+    @media (prefers-reduced-motion: no-preference) {
+      /* Each language occupies one eight-second turn of the same card animation. */
+      .language { animation: turn 24s ease-in-out infinite; }
+      .german { --source-x: 388px; }
+      .japanese { animation-delay: -16s; --source-x: 272px; }
+      .italian { animation-delay: -8s; --source-x: 414px; }
+      .page, .word, .marker, .deck, .meaning, .example {
+        animation: 8s ease-in-out infinite;
+      }
+      .page { animation-name: read; }
+      .word { animation-name: lift; }
+      .marker { animation-name: highlight; }
+      .deck { animation-name: stack; }
+      .meaning { animation-name: define; }
+      .example { animation-name: recall; }
+    }
+    @keyframes turn {
+      0%, 33.333%, 100% { opacity: 0; }
+      1.5%, 31.5% { opacity: 1; }
+    }
+    @keyframes read {
+      0%, 31%, 100% { opacity: 1; }
+      39%, 94% { opacity: 0; }
+    }
+    @keyframes highlight {
+      0%, 15%, 96%, 100% { transform: scaleX(0); }
+      24%, 90% { transform: scaleX(1); }
+    }
+    @keyframes lift {
+      0%, 35%, 100% { transform: translate(var(--source-x), 156px); }
+      48%, 92% { transform: translate(221px, 123px) scale(1.16); }
+    }
+    @keyframes stack {
+      0%, 35%, 98%, 100% { opacity: 0; transform: translateY(-14px); }
+      49%, 91% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes define {
+      0%, 43%, 96%, 100% { opacity: 0; transform: translateY(12px); }
+      53%, 90% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes recall {
+      0%, 52%, 95%, 100% { opacity: 0; transform: translateY(12px); }
+      62%, 89% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#18365e"/>
+      <stop offset="1" stop-color="#5598aa"/>
+    </linearGradient>
+    <clipPath id="window"><rect x="397" y="65" width="163" height="127" rx="13"/></clipPath>
+  </defs>
+  <rect width="640" height="360" fill="#e2e5e9"/>
+  <g class="deck">
+    <rect x="66" y="56" width="520" height="277" rx="21" fill="#245577" transform="rotate(2 320 180)"/>
+    <rect x="53" y="48" width="540" height="277" rx="21" fill="#92b9cb"/>
+  </g>
+  <rect x="40" y="35" width="560" height="279" rx="21" fill="#fff"/>
+  <g class="page">
+    <path d="M496 35h42v70l-21-14-21 14Z" fill="#c7543e"/>
+    <path d="M89 247H551M89 274H384" stroke="#dce4ec" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <path class="example" d="M80 210H560" stroke="#dce4ec" stroke-width="2"/>
+
+  <g class="language german">
+    <g class="page" font-size="32">
+      <text class="source" x="84" y="90">J. W. von Goethe · Faust I</text>
+      <text x="314" y="156" text-anchor="end">Es irrt der</text>
+      <text x="454" y="156">,</text>
+      <text x="320" y="205" text-anchor="middle">solang er strebt.</text>
+    </g>
+    <g class="word" text-anchor="middle">
+      <rect class="marker" x="-66" y="-32" width="132" height="43" rx="7" fill="#ffda74"/>
+      <text font-size="32" font-weight="bold" textLength="119" lengthAdjust="spacingAndGlyphs">Mensch</text>
+    </g>
+    <g class="meaning">
+      <text class="translation" x="221" y="176" text-anchor="middle" font-size="33">human being</text>
+      <g clip-path="url(#window)">
+        <rect x="397" y="65" width="163" height="127" fill="#ffdc9b"/>
+        <circle cx="518" cy="99" r="21" fill="#fff7d7"/>
+        <path d="M397 154L436 108L470 144L498 117L560 162V192H397Z" fill="#c77b52"/>
+        <path d="M397 183L456 154L509 150L560 129V192H397Z" fill="#294d63"/>
+        <circle cx="470" cy="101" r="9" fill="#18365e"/>
+        <path d="M469 115L461 135L442 161M461 135L482 134L488 151M469 115L481 125L498 113" fill="none" stroke="#18365e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M498 110L503 155" stroke="#18365e" stroke-width="3"/>
+        <rect x="446" y="107" width="14" height="24" rx="5" fill="#a43c26" transform="rotate(20 453 119)"/>
+      </g>
+    </g>
+    <g class="example" text-anchor="middle">
+      <text x="320" y="251" font-size="28">Es irrt der <tspan font-weight="bold">Mensch</tspan>, solang er strebt.</text>
+      <text class="translation" x="320" y="287" font-size="24">Man errs as long as he strives.</text>
+    </g>
+  </g>
+
+  <g class="language japanese" xml:lang="ja">
+    <g class="page" font-size="31">
+      <text class="source" x="84" y="90">山本常朝 · 葉隠</text>
+      <text x="326" y="156">と云ふは</text>
+      <text x="320" y="205" text-anchor="middle">死ぬ事と見付けたり。</text>
+    </g>
+    <g class="word" text-anchor="middle">
+      <rect class="marker" x="-53" y="-33" width="106" height="44" rx="7" fill="#ffda74"/>
+      <text font-size="31" font-weight="bold">武士道</text>
+    </g>
+    <g class="meaning">
+      <text class="translation" x="221" y="176" text-anchor="middle" font-size="26" xml:lang="en">the way of the warrior</text>
+      <g clip-path="url(#window)">
+        <rect x="397" y="65" width="163" height="127" fill="#f2c3a0"/>
+        <circle cx="518" cy="109" r="36" fill="#d46d50"/>
+        <path d="M397 170L435 125L465 157L518 130L560 162V192H397Z" fill="#a67c84"/>
+        <path d="M445 131Q446 105 479 104Q512 105 513 131L529 164Q503 179 479 164Q455 179 429 164Z" fill="#18365e"/>
+        <path d="M438 147Q456 155 470 148M488 148Q502 155 520 147M433 158Q454 167 470 158M488 158Q504 167 525 158" fill="none" stroke="#e7b86c" stroke-width="3"/>
+        <path d="M449 125Q479 143 509 125Q501 144 479 145Q457 144 449 125Z" fill="#ffdf88"/>
+        <path d="M448 93Q461 106 479 106Q497 106 510 93Q507 121 479 123Q451 121 448 93Z" fill="#ffdf88"/>
+        <circle cx="479" cy="123" r="7" fill="#d46d50"/>
+      </g>
+    </g>
+    <g class="example" text-anchor="middle">
+      <text x="320" y="251" font-size="25"><tspan font-weight="bold">武士道</tspan>と云ふは死ぬ事と見付けたり。</text>
+      <text class="translation" x="320" y="287" font-size="20" xml:lang="en">I have found that the way of the warrior is death.</text>
+    </g>
+  </g>
+
+  <g class="language italian">
+    <g class="page" font-size="32">
+      <text class="source" x="84" y="90">Dante Alighieri · Inferno, III</text>
+      <text x="331" y="156" text-anchor="end">Lasciate ogne</text>
+      <text x="489" y="156">,</text>
+      <text x="320" y="205" text-anchor="middle">voi ch’intrate.</text>
+    </g>
+    <g class="word" text-anchor="middle">
+      <rect class="marker" x="-75" y="-32" width="150" height="43" rx="7" fill="#ffda74"/>
+      <text font-size="32" font-weight="bold" textLength="138" lengthAdjust="spacingAndGlyphs">speranza</text>
+    </g>
+    <g class="meaning">
+      <text class="translation" x="221" y="176" text-anchor="middle" font-size="33">hope</text>
+      <g clip-path="url(#window)">
+        <rect x="397" y="65" width="163" height="127" fill="url(#sky)"/>
+        <circle cx="479" cy="143" r="32" fill="#ffda74"/>
+        <path d="M479 86V101M433 103L446 115M525 103L512 115" stroke="#fff4c3" stroke-width="5" stroke-linecap="round"/>
+        <path d="M397 119L453 150L477 143L496 149L560 114V192H397Z" fill="#316688"/>
+        <path d="M397 65H560V192H526V132A47 47 0 0 0 432 132V192H397Z" fill="#152d4a"/>
+        <path d="M441 192L478 144L515 192Z" fill="#fff0b9"/>
+      </g>
+    </g>
+    <g class="example" text-anchor="middle">
+      <text x="320" y="251" font-size="27">Lasciate ogne <tspan font-weight="bold">speranza</tspan>, voi ch’intrate.</text>
+      <text class="translation" x="320" y="287" font-size="24">Abandon all hope, ye who enter here.</text>
+    </g>
+  </g>
+</svg>

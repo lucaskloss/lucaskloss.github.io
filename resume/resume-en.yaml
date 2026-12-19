@@ -10,6 +10,7 @@ cv:
       username: lucaskloss
     - network: LinkedIn
       username: lucaskloss
+  website: https://lucaskloss.github.io
 
   sections:
     Education:
@@ -32,11 +33,14 @@ cv:
         end_date: 2026-11
         highlights:
           - >-
-            Developed a Python framework combining numerical simulation and machine learning
-            to model and calculate the thermal properties of materials.
+            Built a Python framework to study heat capacities of metal–organic frameworks using
+            molecular dynamics simulations in LAMMPS.
           - >-
-            Designed efficient numerical algorithms for large-scale scientific computing using
-            automatic differentiation, vectorization, just-in-time (JIT) compilation, and parallelization.
+            Used pretrained Point Edge Transformer potentials combining graph neural networks
+            and local attention to predict energies and forces.
+          - >-
+            Used sparse automatic differentiation to approximate Hessians and calculated vibrational
+            frequencies and harmonic heat capacities from the eigenvalues of the mass-weighted matrices.
           - Contributed to open-source scientific software, particularly Metatensor’s C++ integration layer.
       - company: Bühler AG
         position: Software Engineering Intern — Research & Development
@@ -54,17 +58,20 @@ cv:
             Built monitoring and visualization tools to analyze simulation behavior and operational data.
             Collaborated with the engineering team using Git, automated testing, and CI/CD.
 
-    Technical Skills:
-      - label: Programming & Tools
-        details: Python, C/C++, SQL, Bash, JavaScript, Git, Docker, Linux
-      - label: Quantitative Methods
-        details: Statistical analysis, dynamical systems, numerical methods, time series analysis, data analysis
+    Skills:
+      - label: Programming
+        details: >-
+          Python, C/C++, SQL, Bash, JavaScript; React, PyTorch, pandas, OpenCV, Metatensor;
+          Git, Docker, Linux
+      - label: Computer Science
+        details: >-
+          Networking, operating systems, databases, full-stack web development,
+          data structures and algorithms, modular design, concurrency, parallel computing,
+          automated testing, CI/CD
       - label: Machine Learning
         details: >-
-          Deep learning, regression, classification, clustering, feature engineering,
-          automatic differentiation, natural language processing (NLP), computer vision
-      - label: Scientific Computing
-        details: Numerical simulation, high-performance computing, parallel computing
+          Natural language processing (NLP), computer vision (CV), data science, deep learning,
+          regression, classification, clustering, feature engineering
 
     Languages:
       - label: French, Portuguese
@@ -96,10 +103,11 @@ design:
     section_titles: "#800020"
     links: "#800020"
   typography:
-    line_spacing: 0.75em
+    font_family: EB Garamond
+    line_spacing: 0.6em
   section_titles:
-    space_above: 0.35cm
-    space_below: 0.25cm
+    space_above: 0.30cm
+    space_below: 0.20cm
   header:
     alignment: left
     photo_position: right
@@ -110,6 +118,9 @@ design:
       phone_number_format: international
   entries:
     date_and_location_width: 3.8cm
+  sections:
+    space_between_regular_entries: 1em
+    show_time_spans_in: []
   templates:
     education_entry:
       main_column: |-
@@ -117,12 +128,19 @@ design:
         INSTITUTION
         SUMMARY
         HIGHLIGHTS
+      degree_column: null
+      date_and_location_column: |-
+        **DATE**
+        LOCATION
     experience_entry:
       main_column: |-
         **POSITION**
         COMPANY
         SUMMARY
         HIGHLIGHTS
+      date_and_location_column: |-
+        **DATE**
+        LOCATION
 
 locale:
   language: english

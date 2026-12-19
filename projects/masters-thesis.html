@@ -7,6 +7,7 @@
         <script src="../script.js"></script>
         <link rel="stylesheet" href="../style.css">
         <link rel="stylesheet" href="../assets/projects/mof5-viewer.css">
+        <link rel="stylesheet" href="../assets/projects/thesis.css">
         <script type="importmap">
             {
                 "imports": {
@@ -15,6 +16,7 @@
                 }
             }
         </script>
+        <script type="module" src="../assets/projects/thesis.js"></script>
         <script type="module" src="../assets/projects/mof5-viewer.js"></script>
     </head>
     <body>
@@ -28,15 +30,20 @@
             </ul>
 
             <p>
-                For my master’s thesis at EPFL, I studied how molecular dynamics can be used to
-                compute the thermal properties of metal–organic frameworks (MOFs). I built a Python
-                framework that combines numerical simulation and machine learning, using automatic
-                differentiation, vectorization, and just-in-time compilation for large-scale calculations.
+                How much heat does it take to warm up a porous crystal filled with gas? For my
+                master’s thesis at EPFL, I studied the heat capacity of metal–organic frameworks
+                (MOFs). I used neural networks in two ways: to follow atoms as they move
+                and to find the ways they vibrate around equilibrium.
             </p>
             <a class="hero-resume" href="../assets/projects/report.pdf" target="_blank"
                rel="noopener" aria-label="View thesis report (PDF, opens in a new tab)">
                 View thesis report (PDF) <span aria-hidden="true">↗</span>
             </a>
+            <nav class="thesis-links" aria-label="Thesis methods">
+                <a href="#potentials">Machine learning potentials</a>
+                <a href="#hessian">Sparse differentiation</a>
+                <a href="#modes">Vibrational modes</a>
+            </nav>
             <section class="mof-demo" aria-labelledby="mof-title">
                 <h2 id="mof-title">Methane inside MOF‑5</h2>
                 <figure class="mof-viewer">
@@ -64,7 +71,170 @@
                     </figcaption>
                 </figure>
             </section>
-            <p>I also contributed to the C++ integration layer of Metatensor, an open-source scientific software project.</p>
+            <section class="method" aria-labelledby="potentials">
+                <h2 id="potentials">How a neural network moves atoms</h2>
+                <p>
+                    Molecular dynamics (MD) needs the forces on every atom at each time step.
+                    Instead of solving an electronic structure problem at every step, I used two
+                    pretrained <strong>machine learning potentials</strong>, PET-MAD and PET-SOL.
+                    They predict the potential energy of a configuration from the elements and
+                    positions of its atoms.
+                </p>
+                <p>
+                    Both use the <strong>Point Edge Transformer (PET)</strong>, a graph neural network.
+                    Atoms are nodes. Edges connect neighbors within 8 Å and carry their relative positions.
+                    Within each neighborhood, self-attention lets the network compare one neighbor
+                    with the others. For instance, two oxygens at the same distance from a zinc atom
+                    can have different surroundings.
+                </p>
+                <figure class="method-demo">
+                    <div class="attention-layout">
+                        <svg class="attention-map" viewBox="0 0 300 216" role="img" aria-label="Three neighbors A, B and C send weighted information to a central atom. A further atom connects through B.">
+                            <circle class="cutoff" cx="114" cy="108" r="99"/>
+                            <path class="outer-edge" d="M187 92L267 46"/>
+                            <circle class="outer-atom" cx="267" cy="46" r="12"/>
+                            <g class="messages">
+                                <path d="M64 55L114 108" stroke-width="8"/>
+                                <path d="M187 92L114 108" stroke-width="4"/>
+                                <path d="M94 175L114 108" stroke-width="2"/>
+                            </g>
+                            <g class="neighbors">
+                                <circle cx="64" cy="55" r="16"/><circle cx="187" cy="92" r="16"/>
+                                <circle cx="94" cy="175" r="16"/>
+                                <text x="64" y="60">A</text><text x="187" y="97">B</text><text x="94" y="180">C</text>
+                            </g>
+                            <circle class="center-atom" cx="114" cy="108" r="14"/>
+                            <text x="248" y="173">8 Å cutoff</text>
+                            <path class="outer-edge" d="M196 164L216 169"/>
+                        </svg>
+                        <div class="attention-key">
+                            <strong>Local attention</strong>
+                            <div class="weights">
+                                <span>A</span><meter min="0" max="100" value="60" aria-label="Neighbor A"></meter><span>60%</span>
+                                <span>B</span><meter min="0" max="100" value="30" aria-label="Neighbor B"></meter><span>30%</span>
+                                <span>C</span><meter min="0" max="100" value="10" aria-label="Neighbor C"></meter><span>10%</span>
+                            </div>
+                            <div class="demo-buttons" id="heads" hidden>
+                                <button type="button" aria-pressed="true">Head 1</button>
+                                <button type="button" aria-pressed="false">Head 2</button>
+                            </div>
+                        </div>
+                    </div>
+                    <figcaption>Two examples of how an attention head can mix information from the same
+                        three neighbors. Thicker lines mean more weight, not a stronger force.
+                        The weights are illustrative, not measurements from PET.</figcaption>
+                </figure>
+                <p>
+                    The models I used have eight attention heads. Each learns its own way to weight
+                    information. <strong>Message passing</strong> then carries those updates between
+                    neighborhoods. In the diagram, the atom outside the circle can influence the center
+                    through B. Three rounds of message passing give PET a wider view of the crystal.
+                </p>
+                <p>
+                    PET combines local contributions into one energy <i>E</i>. Automatic differentiation
+                    applies the chain rule through the network, this time with respect to atomic
+                    positions rather than model weights. The negative gradient gives the forces,
+                    <strong>F = −∇E</strong>. LAMMPS uses them to update velocities and positions,
+                    then calls the model again at the new geometry.
+                </p>
+            </section>
+            <section class="method" aria-labelledby="hessian">
+                <h2 id="hessian">How a displacement changes the forces</h2>
+                <p>
+                    For vibrations, I started with a relaxed structure and asked: if I nudge one atom,
+                    which other atoms feel it? Differentiating the energy gradient again gives the
+                    <strong>Hessian</strong>, H = ∇²E. Each column describes how the gradient changes
+                    when one coordinate moves. The force response has the opposite sign.
+                </p>
+                <p>
+                    Consider six atoms in a line joined by identical springs. Each can move left or right.
+                    Moving atom 2 affects only atoms 1–3. Moving atom 5 affects only atoms 4–6.
+                    Those responses never overlap, so we can probe both columns at once.
+                </p>
+                <p>
+                    The trick is to differentiate the gradient in a chosen direction <i>v</i>.
+                    Put a 1 at each selected atom and a 0 elsewhere. Automatic differentiation
+                    follows that direction through the gradient calculation, returning the response
+                    <strong>Hv</strong> without first building H. This is a Hessian–vector product.
+                </p>
+                <figure class="method-demo" id="sparse-demo" hidden>
+                    <div class="chain" aria-hidden="true"></div>
+                    <div class="matrix-layout">
+                        <div>
+                            <strong>Hessian H</strong>
+                            <div class="matrix" role="img"></div>
+                        </div>
+                        <div class="probe">
+                            <strong id="pass-title"></strong>
+                            <div>Direction v</div><output id="seed"></output>
+                            <div>Response Hv</div><output id="response"></output>
+                        </div>
+                    </div>
+                    <div class="demo-buttons">
+                        <button type="button" id="play-passes">Play passes</button>
+                        <button type="button" data-pass="0">1</button>
+                        <button type="button" data-pass="1">2</button>
+                        <button type="button" data-pass="2">3</button>
+                    </div>
+                    <figcaption id="pass-caption" aria-live="polite"></figcaption>
+                </figure>
+                <details class="spring-example">
+                    <summary>Why does atom 2 give −1, 2, −1?</summary>
+                    <p>
+                        Each spring stores half its squared extension. If <i>x</i> measures displacement
+                        from equilibrium, the two springs meeting at atom 2 contribute
+                        ½(x₂ − x₁)² + ½(x₃ − x₂)² to the energy.
+                    </p>
+                    <p>
+                        Differentiate with respect to x₂ and you get 2x₂ − x₁ − x₃.
+                        Differentiate that expression with respect to x₁, x₂ and x₃ and you get
+                        −1, 2 and −1. With PET, automatic differentiation applies the same chain
+                        rule through the network’s layers, keeping the trained weights fixed.
+                    </p>
+                </details>
+                <p>
+                    This grouping is the key to <strong>sparse automatic differentiation</strong>.
+                    Imagine coloring the columns so that no two of the same color have a nonzero
+                    entry in the same row. Each color needs only one product. For this chain,
+                    that means three products instead of six.
+                </p>
+                <p>
+                    In the real crystal, each atom has three coordinates and PET passes information
+                    beyond immediate neighbors. I used ASDEX with a three-hop approximation instead
+                    of the full seven-hop pattern. That reduces the number of products, but unlike
+                    the spring example, weak distant interactions can affect the recovered entries.
+                </p>
+            </section>
+            <section class="method" aria-labelledby="modes">
+                <h2 id="modes">From the Hessian to heat capacity</h2>
+                <p>
+                    A heavy atom and a light one respond differently to the same force. I accounted
+                    for this by dividing each Hessian entry by the square root of the product of the
+                    two atomic masses. Each eigenvector of this mass-weighted matrix gives a pattern
+                    of motion. Its eigenvalue gives the squared angular frequency, <strong>λ = ω²</strong>.
+                </p>
+                <figure class="method-demo" id="mode-demo" hidden>
+                    <div class="chain" aria-hidden="true"></div>
+                    <div class="mode-data">
+                        <label>Vibration <select id="mode"></select></label>
+                        <output id="frequency" for="mode"></output>
+                        <button type="button" id="motion">Play motion</button>
+                    </div>
+                    <figcaption>Same six atoms, with unit masses and spring constants. Compare the
+                        slowest mode, where the two halves move toward and away from each other, with the fastest,
+                        where neighbors move in opposite directions. The sixth pattern is a rigid
+                        translation with zero frequency, not a vibration.</figcaption>
+                </figure>
+                <p>
+                    Low-frequency vibrations are easier to excite. As the temperature rises, more
+                    high-frequency modes contribute to the heat capacity. I summed those contributions
+                    to calculate the quantum harmonic heat capacity of the loaded frameworks.
+                </p>
+                <p class="method-notes">For the model and the sparse calculation, see
+                    <a href="../assets/projects/report.pdf#page=11">Section 2.5</a> and
+                    <a href="../assets/projects/report.pdf#page=36">Appendix B</a> of my report.
+                    I also contributed to Metatensor’s open-source C++ integration layer.</p>
+            </section>
         </main>
     </body>
 </html>

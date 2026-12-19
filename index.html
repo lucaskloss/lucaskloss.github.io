@@ -74,8 +74,14 @@
             </section>
 
             <section class="projects" id="projects" aria-labelledby="projects-title">
-                <h2 id="projects-title">Projects</h2>
-                <div class="project-grid">
+                <div class="projects-heading">
+                    <h2 id="projects-title">Projects</h2>
+                    <div class="project-arrows" hidden>
+                        <button type="button" aria-label="Previous project" aria-controls="project-row">←</button>
+                        <button type="button" aria-label="Next project" aria-controls="project-row">→</button>
+                    </div>
+                </div>
+                <div class="project-grid" id="project-row">
                     <div class="mof-preview-card">
                         <a class="project-card" href="./projects/masters-thesis.html" aria-labelledby="thesis-title">
                             <div class="mof-viewport mof-preview" data-mof-preview aria-hidden="true">
@@ -114,6 +120,23 @@
                         </a>
 
                     </div>
+                    <a class="project-card" href="./projects/anki-flashcards.html" aria-labelledby="anki-title anki-status">
+                        <img class="project-thumbnail" src="./assets/projects/anki-thumbnail.svg"
+                             alt="German, Japanese and Italian passages become illustrated flashcards with English translations."
+                             width="640" height="360" loading="lazy">
+                        <div class="project-card-content">
+                            <p class="hero-label" id="anki-status">Language learning · Work in progress</p>
+                            <h3 id="anki-title">From books and subtitles to Anki</h3>
+                            <p>I’m building a tool that pairs each word with its translation and the first sentence it appears in.</p>
+                            <ul class="project-tech" role="list" aria-label="Anki project technologies">
+                                <li><img src="./assets/technologies/python.svg" alt="Python" title="Python" width="16" height="16"></li>
+                                <li><img src="./assets/technologies/javascript.svg" alt="JavaScript" title="JavaScript" width="16" height="16"></li>
+                                <li><img src="./assets/technologies/css3.svg" alt="CSS" title="CSS" width="16" height="16"></li>
+                                <li><img src="./assets/technologies/html5.svg" alt="HTML" title="HTML" width="16" height="16"></li>
+                            </ul>
+                            <span class="project-link" aria-hidden="true">View project →</span>
+                        </div>
+                    </a>
                 </div>
             </section>
 
@@ -147,6 +170,8 @@
                     <li><img src="./assets/technologies/sql.svg" alt="SQL" title="SQL" width="24" height="24" loading="lazy"></li>
                     <li><img src="./assets/technologies/bash.svg" alt="Bash" title="Bash" width="24" height="24" loading="lazy"></li>
                     <li><img src="./assets/technologies/javascript.svg" alt="JavaScript" title="JavaScript" width="24" height="24" loading="lazy"></li>
+                    <li><img src="./assets/technologies/html5.svg" alt="HTML" title="HTML" width="24" height="24" loading="lazy"></li>
+                    <li><img src="./assets/technologies/css3.svg" alt="CSS" title="CSS" width="24" height="24" loading="lazy"></li>
                     <li><img src="./assets/technologies/react.svg" alt="React" title="React" width="24" height="24" loading="lazy"></li>
                     <li><img src="./assets/technologies/pytorch.svg" alt="PyTorch" title="PyTorch" width="24" height="24" loading="lazy"></li>
                     <li><img src="./assets/technologies/pandas.svg" alt="pandas" title="pandas" width="24" height="24" loading="lazy"></li>

@@ -21,7 +21,7 @@ from typst import TypstError
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "resume-en.yaml"
 CATALOG = ROOT / "resume-translations.yaml"
-HEADER = ROOT / "classic" / "Header.j2.typ"
+THEME = ROOT / "classic"
 LANGUAGES = {"en": "english", "de": "german", "fr": "french"}
 TRANSLATABLE_FIELDS = {
     "area", "name", "institution", "position", "location", "summary", "highlights",
@@ -175,7 +175,7 @@ def build(output, allow_translation):
 
 
 def snapshot():
-    paths = [SOURCE, CATALOG, HEADER]
+    paths = [SOURCE, CATALOG, *THEME.rglob("*.j2.typ")]
     try:
         photo = read_source()["cv"].get("photo")
         if isinstance(photo, str) and photo:

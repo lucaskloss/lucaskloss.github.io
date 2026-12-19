@@ -26,12 +26,15 @@ Experience:
 Master’s Thesis — Numerical Simulation & Machine Learning:
   de: Masterarbeit – Numerische Simulation & Machine Learning
   fr: Travail de master — simulation numérique et apprentissage automatique
-? Developed a Python framework combining numerical simulation and machine learning to model and calculate the thermal properties of materials.
-: de: Entwicklung eines Python-Frameworks, das numerische Simulation und maschinelles Lernen kombiniert, um thermische Materialeigenschaften zu modellieren und zu berechnen.
-  fr: Développement d’un framework Python combinant la simulation numérique et l’apprentissage automatique pour modéliser et calculer les propriétés thermiques des matériaux.
-? Designed efficient numerical algorithms for large-scale scientific computing using automatic differentiation, vectorization, just-in-time (JIT) compilation, and parallelization.
-: de: Konzeption effizienter numerischer Algorithmen für umfangreiche wissenschaftliche Berechnungen mittels automatischer Differenzierung, Vektorisierung, JIT-Kompilierung und Parallelisierung.
-  fr: Conception d’algorithmes numériques efficaces pour le calcul scientifique à grande échelle, avec différentiation automatique, vectorisation, compilation à la volée (JIT) et parallélisation.
+? Built a Python framework to study heat capacities of metal–organic frameworks using molecular dynamics simulations in LAMMPS.
+: de: Entwicklung eines Python-Frameworks zur Untersuchung der Wärmekapazität metallorganischer Gerüstverbindungen mittels Molekulardynamiksimulationen in LAMMPS.
+  fr: Développement d’un framework Python pour étudier la capacité thermique de réseaux métallo-organiques par simulation de dynamique moléculaire dans LAMMPS.
+? Used pretrained Point Edge Transformer potentials combining graph neural networks and local attention to predict energies and forces.
+: de: Vorhersage von Energien und Kräften mit vortrainierten Point-Edge-Transformer-Potenzialen, die Graphennetzwerke mit lokaler Aufmerksamkeit kombinieren.
+  fr: Prédiction des énergies et des forces à l’aide de potentiels Point Edge Transformer préentraînés combinant réseaux de neurones sur graphes et mécanismes d’attention locale.
+? Used sparse automatic differentiation to approximate Hessians and calculated vibrational frequencies and harmonic heat capacities from the eigenvalues of the mass-weighted matrices.
+: de: Näherungsweise Berechnung der Hesse-Matrizen durch dünnbesetzte automatische Differenzierung und Bestimmung von Schwingungsfrequenzen und harmonischen Wärmekapazitäten aus den Eigenwerten der massengewichteten Matrizen.
+  fr: Calcul approché des matrices hessiennes par différentiation automatique creuse et détermination des fréquences de vibration et des capacités thermiques harmoniques à partir des valeurs propres des hessiennes pondérées par les masses.
 Contributed to open-source scientific software, particularly Metatensor’s C++ integration layer.:
   de: Mitarbeit an wissenschaftlicher Open-Source-Software, insbesondere an der C++-Integrationsschicht von Metatensor.
   fr: Contribution à des logiciels scientifiques libres, notamment à la couche d’intégration C++ de Metatensor.
@@ -49,30 +52,27 @@ Designed modular simulation components and multithreaded data processing pipelin
 : de: Entwicklung von Monitoring- und Visualisierungstools zur Analyse des Simulationsverhaltens und der Betriebsdaten. Zusammenarbeit im Entwicklungsteam mit Git, automatisierten Tests und CI/CD.
   fr: Développement d’outils de suivi et de visualisation pour analyser le comportement de la simulation et les données d’exploitation. Collaboration avec l’équipe de développement avec Git, des tests
     automatisés et la CI/CD.
-Technical Skills:
-  de: Technische Kompetenzen
-  fr: Compétences techniques
-Programming & Tools:
-  de: Programmierung & Tools
-  fr: Programmation et outils
-Quantitative Methods:
-  de: Quantitative Methoden
-  fr: Méthodes quantitatives
-Statistical analysis, dynamical systems, numerical methods, time series analysis, data analysis:
-  de: Statistische Analyse, dynamische Systeme, numerische Methoden, Zeitreihenanalyse, Datenanalyse
-  fr: Analyse statistique, systèmes dynamiques, méthodes numériques, analyse de séries temporelles, analyse de données
+Skills:
+  de: Kompetenzen
+  fr: Compétences
+Programming:
+  de: Programmierung
+  fr: Programmation
+Python, C/C++, SQL, Bash, JavaScript; React, PyTorch, pandas, OpenCV, Metatensor; Git, Docker, Linux:
+  de: Python, C/C++, SQL, Bash, JavaScript; React, PyTorch, pandas, OpenCV, Metatensor; Git, Docker, Linux
+  fr: Python, C/C++, SQL, Bash, JavaScript ; React, PyTorch, pandas, OpenCV, Metatensor ; Git, Docker, Linux
+Computer Science:
+  de: Informatik
+  fr: Informatique
+? Networking, operating systems, databases, full-stack web development, data structures and algorithms, modular design, concurrency, parallel computing, automated testing, CI/CD
+: de: Rechnernetze, Betriebssysteme, Datenbanken, Full-Stack-Webentwicklung, Datenstrukturen und Algorithmen, modularer Entwurf, Nebenläufigkeit, paralleles Rechnen, automatisierte Tests, CI/CD
+  fr: Réseaux informatiques, systèmes d’exploitation, bases de données, développement web full stack, structures de données et algorithmes, conception modulaire, programmation concurrente, calcul parallèle, tests automatisés, CI/CD
 Machine Learning:
   de: Machine Learning
   fr: Apprentissage automatique
-? Deep learning, regression, classification, clustering, feature engineering, automatic differentiation, natural language processing (NLP), computer vision
-: de: Deep Learning, Regression, Klassifikation, Clustering, Feature Engineering, automatische Differenzierung, Natural Language Processing (NLP), Computer Vision
-  fr: Apprentissage profond, régression, classification, clustering, ingénierie des variables, différentiation automatique, traitement automatique du langage naturel (TALN), vision par ordinateur
-Scientific Computing:
-  de: Wissenschaftliches Rechnen
-  fr: Calcul scientifique
-Numerical simulation, high-performance computing, parallel computing:
-  de: Numerische Simulation, High-Performance Computing, paralleles Rechnen
-  fr: Simulation numérique, calcul haute performance, calcul parallèle
+? Natural language processing (NLP), computer vision (CV), data science, deep learning, regression, classification, clustering, feature engineering
+: de: Natural Language Processing (NLP), Computer Vision (CV), Data Science, Deep Learning, Regression, Klassifikation, Clustering, Feature Engineering
+  fr: Traitement automatique du langage naturel (TALN), vision par ordinateur, science des données, apprentissage profond, régression, classification, clustering, ingénierie des variables
 Languages:
   de: Sprachkenntnisse
   fr: Langues
