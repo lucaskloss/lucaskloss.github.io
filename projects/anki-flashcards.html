@@ -3,15 +3,16 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>From books and subtitles to Anki | Lucas de Almeida Kloss</title>
+        <title>Kotoba Miner | Lucas de Almeida Kloss</title>
+        <meta name="description" content="Kotoba Miner turns Japanese and German books, subtitles, and text files into contextual Anki flashcards with offline dictionary lookup.">
         <script src="../script.js"></script>
         <link rel="stylesheet" href="../style.css">
     </head>
     <body>
         <main class="project-detail">
             <a class="project-back" href="../index.html#projects">← Back to projects</a>
-            <p class="hero-label">Language learning · Work in progress</p>
-            <h1>From books and subtitles to Anki</h1>
+            <p class="hero-label">Personal project · Language learning</p>
+            <h1>Kotoba Miner: From books and subtitles to Anki</h1>
             <ul class="project-tech" role="list" aria-label="Anki project technologies">
                 <li><img src="../assets/technologies/python.svg" alt="Python" title="Python" width="16" height="16"></li>
                 <li><img src="../assets/technologies/javascript.svg" alt="JavaScript" title="JavaScript" width="16" height="16"></li>
@@ -19,40 +20,43 @@
                 <li><img src="../assets/technologies/html5.svg" alt="HTML" title="HTML" width="16" height="16"></li>
             </ul>
             <p>
-                I want to learn vocabulary from the books I read and the films I watch without
-                stopping every few minutes to make a flashcard. I’m building a tool that will turn
-                an EPUB book, an SRT subtitle file, or a plain text file into an Anki deck.
+                I wanted to learn vocabulary from the books I read and the films I watch without
+                stopping to make flashcards. I built Kotoba Miner to turn Japanese and German
+                EPUB books, SRT subtitles, and plain-text files into Anki decks.
             </p>
-            <img class="project-thumbnail" src="../assets/projects/anki-thumbnail.svg" width="640" height="360"
-                 alt="German, Japanese and Italian passages become illustrated flashcards with English translations.">
+            <p><a class="project-link" href="https://github.com/lucaskloss/kotoba-miner">View code and setup instructions on GitHub →</a></p>
+            <img class="project-thumbnail" src="../assets/projects/anki-thumbnail.svg" data-animate-thumbnail
+                 alt="Illustrations from Kafka, Dante, Sōseki and Voltaire show how a highlighted word and its sentence become an Anki card."
+                 width="640" height="360">
+            <p><small>The app supports German and Japanese. The Italian and French passages illustrate how the same idea could work in other languages.</small></p>
 
-            <h2>One word, one sentence</h2>
+            <h2>One card per word, with its first encounter</h2>
             <p>
-                Each card will keep the first sentence where the word appears. If a novel introduces
-                <i lang="fr">phare</i> on page two and uses it another ten times, I’ll get one card
-                with that first encounter, not eleven copies.
-            </p>
-            <p>
-                For the back of the card, I plan to look up each word in a Yomitan-compatible
-                bilingual dictionary. I want to review the translation before exporting, since
-                <i lang="fr">phare</i> can mean a lighthouse on the coast or a headlight on a car.
+                Kotoba Miner groups inflected forms under their dictionary form. In the German
+                sample subtitles, <i lang="de">gingen</i> and <i lang="de">geht</i> become one card
+                for <i lang="de">gehen</i>. The card counts both occurrences but highlights the
+                word in the first cue, where the learner originally saw it.
             </p>
             <details class="anki-example">
-                <summary><span lang="fr">Au loin, un <mark>phare</mark> brillait.</span> Reveal translation</summary>
-                <p><strong lang="fr">phare</strong> · lighthouse</p>
-                <p>A lighthouse shone in the distance.</p>
+                <summary><span lang="de">Die Kinder <mark>gingen</mark> nach Hause.</span> Reveal example answer</summary>
+                <p><strong lang="de">gehen</strong> · to go</p>
+                <p>From the first subtitle cue · 2 occurrences</p>
             </details>
 
-            <h2>Choosing what to study</h2>
+            <h2>From raw text to a deck worth studying</h2>
             <p>
-                Before exporting to Anki, I’d like to filter the deck by how often each word appears
-                in the file. The most frequent words could help me follow the next chapter, while
-                the least frequent ones could help me pick up more specialized vocabulary.
+                Before export, learners can filter by part of speech and minimum frequency, skip
+                words they already know, and edit dictionary definitions in the card preview.
+                The app exports an <code>.apkg</code> file that opens directly in Anki, or a TSV file
+                for manual import.
             </p>
+
+            <h2>How it works offline</h2>
             <p>
-                I also plan to compare the words with vocabulary lists grouped by proficiency level.
-                For example, a learner working toward B1 could keep words on a B1 list and skip
-                those already covered at A1 and A2.
+                I used spaCy for German lemmatization and SudachiPy for Japanese word segmentation
+                and readings. The app looks up definitions in locally indexed Yomitan dictionaries
+                or JMdict. Once dependencies and dictionaries are installed, text analysis and deck
+                generation run locally without an account or an online translation service.
             </p>
         </main>
     </body>

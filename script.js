@@ -25,6 +25,21 @@
   systemTheme.addEventListener("change", applyTheme);
 
   document.addEventListener("DOMContentLoaded", () => {
+    const thumbnails = document.querySelectorAll("[data-animate-thumbnail]");
+    if (!thumbnails.length || !("IntersectionObserver" in window) ||
+        !window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, intersectionRatio } of entries) {
+        if (intersectionRatio < 0.5) continue;
+        observer.unobserve(target);
+        target.src += "#animate";
+      }
+    }, { threshold: 0.5 });
+    thumbnails.forEach((thumbnail) => observer.observe(thumbnail));
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
     const row = document.querySelector("#project-row");
     if (!row) return;
 
