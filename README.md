@@ -13,7 +13,7 @@ uv run --project resume --locked python resume/build-resumes.py
 
 [`resume/pyproject.toml`](resume/pyproject.toml) declares the Python version and RenderCV dependency; [`resume/uv.lock`](resume/uv.lock) pins the resolved versions. `uv sync` creates `resume/.venv`. If you skip it, `uv run` syncs the environment automatically.
 
-This writes matching `.pdf` and `.typ` files for `resume-en`, `resume-de`, and `resume-fr` to `resume/build/`. If configured, the shared headshot is copied there because the Typst files reference it. The first build may download Python, RenderCV, and a Typst package. You do not need to install the Typst CLI separately. The old Typst template and its inputs are preserved in [`resume/legacy/`](resume/legacy/) and are no longer used by RenderCV.
+This writes matching `.pdf` and `.typ` files for `resume-en`, `resume-de`, and `resume-fr` to `resume/build/`. If configured, the shared headshot is copied there because the Typst files reference it. The first build may download Python, RenderCV, and a Typst package. You do not need to install the Typst CLI separately.
 
 To render just English with the standard RenderCV CLI (outputs go to `resume/rendercv_output/`):
 
