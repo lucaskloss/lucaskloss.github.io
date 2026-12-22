@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Lucas de Almeida Kloss | Portfolio</title>
+        <title>Lucas Kloss' Portfolio</title>
         <script src="./index.js"></script>
         <link rel="stylesheet" href="./style.css">
         <link rel="stylesheet" href="./projects/masters-thesis/mof5-viewer.css">
@@ -59,18 +59,53 @@
         <main>
             <section class="hero" aria-labelledby="hero-title">
                 <div class="hero-content">
-                    <p class="hero-label">Applied physics · Geneva, Switzerland</p>
-                    <h1 id="hero-title">Lucas de Almeida Kloss</h1>
-                    <p class="hero-description">
-                        I work at the intersection of numerical simulation, scientific computing,
-                        and machine learning. My work includes building a digital twin for
-                        industrial equipment and developing tools to model the thermal properties
-                        of materials.
-                    </p>
-                    <a class="hero-projects" href="#projects">See projects <span aria-hidden="true">↓</span></a>
+                    <p class="hero-label"><span class="hero-location"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Geneva, Switzerland</span></p>
+                    <h1 id="hero-title">Lucas Kloss</h1>
+                    <div class="hero-description">
+                        <p>
+                            I’m an EPFL Applied Physics graduate focused on computational physics and machine learning.
+                        </p>
+                        <p>
+                            For my <a href="./projects/masters-thesis/index.html">master’s thesis</a>, I used machine learning
+                            for molecular simulations, and during my <a href="./projects/buhler-internship/index.html">internship at Bühler</a>,
+                            I built a Python library for digital twins of milling machines.
+                        </p>
+                        <p>
+                            I am currently focusing on learning fullstack development to work on my projects and
+                            to get an entry level position as a software developer.
+                        </p>
+                    </div>
+                    <div class="hero-actions">
+                        <a class="hero-resume" href="./resume/build/resume-en.pdf" target="_blank"
+                           rel="noopener noreferrer" aria-label="View CV (PDF, opens in a new tab)">
+                            View CV <span aria-hidden="true">↗</span>
+                        </a>
+                        <a class="hero-projects" href="#projects">See projects <span aria-hidden="true">↓</span></a>
+                    </div>
                 </div>
                 <img class="hero-photo" src="./resume/Lucas_De_Almeida_Kloss.jpeg"
-                     alt="Portrait of Lucas de Almeida Kloss" width="1154" height="1276">
+                     alt="Portrait of Lucas Kloss" width="1154" height="1276">
+            </section>
+
+            <section class="background" aria-labelledby="background-title">
+                <h2 id="background-title">Education &amp; experience</h2>
+                <ul class="background-list" role="list">
+                    <li>
+                        <img class="background-logo" src="./assets/icons/epfl.svg" alt="">
+                        <p><strong>EPFL</strong> · MSc in Applied Physics
+                            <span class="background-meta">· 2024–2026</span></p>
+                    </li>
+                    <li>
+                        <img class="background-logo" src="./assets/icons/unige.svg" alt="">
+                        <p><strong>University of Geneva</strong> · BSc in Physics
+                            <span class="background-meta">· 2020–2024</span></p>
+                    </li>
+                    <li>
+                        <img class="background-logo background-logo-buhler" src="./assets/icons/buhler.svg" alt="">
+                        <p><strong>Bühler</strong> · R&amp;D Software Engineering Intern
+                            <span class="background-meta">· Jan–Jun 2026</span></p>
+                    </li>
+                </ul>
             </section>
 
             <section class="projects" id="projects" aria-labelledby="projects-title">
@@ -95,7 +130,6 @@
                                 <li><img src="./assets/technologies/css3.svg" alt="CSS" title="CSS" width="16" height="16"></li>
                                 <li><img src="./assets/technologies/html5.svg" alt="HTML" title="HTML" width="16" height="16"></li>
                             </ul>
-                            <span class="project-link" aria-hidden="true">View project →</span>
                         </div>
                     </a>
                     <div class="mof-preview-card">
@@ -105,7 +139,10 @@
                                      alt="" width="640" height="360" loading="lazy">
                             </div>
                             <div class="project-card-content">
-                                <p class="hero-label">EPFL · Master’s thesis</p>
+                                <p class="hero-label project-org">
+                                    <img class="background-logo" src="./assets/icons/epfl.svg" alt="EPFL" title="EPFL">
+                                    Master’s thesis
+                                </p>
                                 <h3 id="thesis-title">Thermal properties of MOFs</h3>
                                 <p>Machine learning for molecular simulations and efficient Hessian computation</p>
                                 <ul class="project-tech" role="list" aria-label="Thesis technologies">
@@ -114,8 +151,7 @@
                                     <li><img src="./assets/technologies/bash.svg" alt="Bash" title="Bash" width="16" height="16"></li>
                                     <li><img src="./assets/technologies/linux.svg" alt="Linux" title="Linux" width="16" height="16"></li>
                                 </ul>
-                                <span class="project-link" aria-hidden="true">View project →</span>
-                            </div>
+                                </div>
                         </a>
 
                     </div>
@@ -126,40 +162,21 @@
                                      alt="" width="640" height="360" loading="lazy">
                             </div>
                             <div class="project-card-content">
-                                <p class="hero-label">Bühler AG · R&amp;D internship</p>
-                                <h3 id="internship-title">Numerical simulation</h3>
+                                <p class="hero-label project-org">
+                                    <img class="background-logo background-logo-buhler" src="./assets/icons/buhler.svg" alt="Bühler" title="Bühler">
+                                    R&amp;D internship
+                                </p>
+                                <h3 id="internship-title">Digital Twin</h3>
                                 <p>Modular Python library for digital twins of milling machines</p>
                                 <ul class="project-tech" role="list" aria-label="Internship technologies">
                                     <li><img src="./assets/technologies/python.svg" alt="Python" title="Python" width="16" height="16"></li>
                                     <li><img src="./assets/technologies/git.svg" alt="Git" title="Git" width="16" height="16"></li>
                                 </ul>
-                                <span class="project-link" aria-hidden="true">View project →</span>
-                            </div>
+                                </div>
                         </a>
 
                     </div>
                 </div>
-            </section>
-
-            <section class="background" aria-labelledby="background-title">
-                <h2 id="background-title">Education &amp; internship</h2>
-                <ul class="background-list" role="list">
-                    <li>
-                        <img class="background-logo" src="./assets/icons/epfl.svg" alt="">
-                        <p><strong>EPFL</strong> — MSc in Applied Physics
-                            <span class="background-meta">· Computational Physics &amp; Machine Learning · 2024–2026</span></p>
-                    </li>
-                    <li>
-                        <img class="background-logo" src="./assets/icons/unige.svg" alt="">
-                        <p><strong>University of Geneva</strong> — BSc in Physics
-                            <span class="background-meta">· 2020–2024</span></p>
-                    </li>
-                    <li>
-                        <img class="background-logo background-logo-buhler" src="./assets/icons/buhler.svg" alt="">
-                        <p><strong><a href="./projects/buhler-internship/index.html">Bühler AG</a></strong> — Software Engineering Intern
-                            <span class="background-meta">· Research &amp; Development · Jan–Jun 2026</span></p>
-                    </li>
-                </ul>
             </section>
 
             <section class="technologies" aria-labelledby="technologies-title">
@@ -181,6 +198,43 @@
                     <li><img src="./assets/technologies/docker.svg" alt="Docker" title="Docker" width="24" height="24" loading="lazy"></li>
                     <li><img src="./assets/technologies/linux.svg" alt="Linux" title="Linux" width="24" height="24" loading="lazy"></li>
                 </ul>
+            </section>
+
+            <section class="concepts" aria-labelledby="concepts-title">
+                <h2 id="concepts-title">Computer science &amp; engineering</h2>
+                <div class="concept-grid">
+                    <div class="concept-group">
+                        <h3>Software engineering &amp; DevOps</h3>
+                        <ul class="concept-list" role="list">
+                            <li>Modular design</li>
+                            <li>Automated testing</li>
+                            <li>CI/CD</li>
+                            <li>DevOps &amp; containerization</li>
+                            <li>Full-stack web development</li>
+                        </ul>
+                    </div>
+                    <div class="concept-group">
+                        <h3>Systems &amp; computer science</h3>
+                        <ul class="concept-list" role="list">
+                            <li>Data structures &amp; algorithms</li>
+                            <li>Concurrency &amp; multithreading</li>
+                            <li>Parallel computing</li>
+                            <li>Operating systems</li>
+                            <li>Networking</li>
+                            <li>Databases</li>
+                        </ul>
+                    </div>
+                    <div class="concept-group">
+                        <h3>Scientific computing &amp; ML</h3>
+                        <ul class="concept-list" role="list">
+                            <li>Numerical simulation</li>
+                            <li>Deep learning</li>
+                            <li>Natural language processing</li>
+                            <li>Computer vision</li>
+                            <li>Data science &amp; feature engineering</li>
+                        </ul>
+                    </div>
+                </div>
             </section>
         </main>
     </body>

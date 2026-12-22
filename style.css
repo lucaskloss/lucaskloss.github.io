@@ -1,6 +1,7 @@
 :root {
   color-scheme: light;
   --page-bg: #f8fafc;
+  --page-gradient: linear-gradient(90deg, #e8eff7 0%, #f8fafc 30%, #f8fafc 70%, #e8eff7 100%);
   --project-scene-bg: #e2e5e9;
   --surface: #ffffff;
   --border: #c8cdd5;
@@ -16,6 +17,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --page-bg: #161c26;
+  --page-gradient: linear-gradient(90deg, #0f141c 0%, #1a2332 30%, #1a2332 70%, #0f141c 100%);
   --surface: #202938;
   --border: #494f58;
   --text: #f1f2f4;
@@ -28,10 +30,16 @@
 }
 
 body {
+  min-height: 100vh;
   margin: 0;
   font-family: system-ui, sans-serif;
   background-color: var(--page-bg);
+  background-image: var(--page-gradient);
   color: var(--text);
+}
+
+a {
+  text-decoration: none;
 }
 
 .navbar {
@@ -41,7 +49,6 @@ body {
   gap: 0.5rem 1rem;
   padding: 0.75rem clamp(1rem, 4vw, 1.5rem);
   border-bottom: 1px solid var(--border);
-  background-color: var(--page-bg);
 }
 
 .navbar a {
@@ -128,6 +135,33 @@ body {
   font-weight: 600;
 }
 
+.hero-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+}
+
+.hero-location svg {
+  flex-shrink: 0;
+}
+
+.project-org {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.project-org .background-logo {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.25rem;
+  border-radius: 0.4rem;
+}
+
+.project-org .background-logo-buhler {
+  padding: 0.18rem;
+}
+
 .hero h1 {
   margin: 0;
   font-size: clamp(2rem, 5vw, 3.5rem);
@@ -136,11 +170,39 @@ body {
 }
 
 .hero-description {
-  max-width: 50ch;
+  display: grid;
+  gap: 0.9rem;
+  max-width: 48ch;
   margin: 1.25rem 0 1.75rem;
   color: var(--muted-text);
   font-size: clamp(1rem, 1.6vw, 1.125rem);
   line-height: 1.65;
+}
+
+.hero-description p {
+  margin: 0;
+}
+
+.hero-description a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.hero-description a:hover {
+  opacity: 0.8;
+}
+
+.hero-description a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 0.2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
 }
 
 .hero-resume {
@@ -168,7 +230,10 @@ body {
 .hero-projects {
   color: var(--accent);
   font-weight: 650;
-  text-underline-offset: 0.2em;
+}
+
+.hero-projects:hover {
+  opacity: 0.8;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -182,11 +247,18 @@ body {
   width: 100%;
   max-width: var(--hero-photo-width);
   height: auto;
+  border: 1px solid var(--border);
   border-radius: 1rem;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.1);
+}
+
+[data-theme="dark"] .hero-photo {
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
 }
 
 .background,
 .technologies,
+.concepts,
 .projects,
 .project-detail {
   box-sizing: border-box;
@@ -197,6 +269,7 @@ body {
 
 .background h2,
 .technologies h2,
+.concepts h2,
 .projects h2 {
   margin: 0 0 1rem;
   font-size: clamp(1.25rem, 3vw, 1.5rem);
@@ -208,7 +281,7 @@ body {
 
 .background-list {
   display: grid;
-  gap: 0.65rem;
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -218,26 +291,32 @@ body {
 
 .background-list li {
   display: grid;
-  grid-template-columns: 4.5em minmax(0, 1fr);
-  align-items: start;
-  gap: 0.65em;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.85rem;
 }
 
 .background-logo {
   display: block;
   box-sizing: border-box;
-  max-width: 100%;
-  height: 1em;
-  margin-top: 0.25em;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
   object-fit: contain;
 }
 
-.background-logo-buhler {
-  filter: brightness(0);
+[data-theme="dark"] .background-logo {
+  background: #f8fafc;
 }
 
+.background-logo-buhler,
 [data-theme="dark"] .background-logo-buhler {
-  filter: none;
+  padding: 0.25rem;
+  border-color: #009b91;
+  background: #009b91;
 }
 
 .background-list p {
@@ -280,6 +359,45 @@ body {
 .project-tech img {
   display: block;
   object-fit: contain;
+}
+
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
+  gap: 1rem;
+}
+
+.concept-group {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.concept-group h3 {
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.concept-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.concept-list li {
+  padding: 0.28rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  background: var(--page-bg);
+  color: var(--text);
+  font-size: 0.85rem;
+  line-height: 1.35;
 }
 
 .projects-heading {
@@ -409,6 +527,9 @@ body {
   list-style: none;
 }
 
+.project-card .project-tech {
+  margin: auto 0 0;
+}
 
 .project-link,
 .project-back {
@@ -418,10 +539,6 @@ body {
 
 .project-link {
   margin-top: auto;
-}
-
-.project-card:hover .project-link {
-  text-decoration: underline;
 }
 
 .project-detail {
@@ -478,6 +595,7 @@ body {
 @media (max-width: 44rem) {
   .background,
   .technologies,
+  .concepts,
   .projects,
   .project-detail {
     max-width: 32rem;
